@@ -1,8 +1,16 @@
 import { Link, useParams } from 'react-router-dom'
-import { products, business } from '../data/site'
+import { products, business, shippingInfo, plantingGuide, reviews } from '../data/site'
 import Placeholder from '../components/Placeholder'
 import { priceLabel, statusKey } from './Products'
-import { ArrowRight, Blossom } from '../components/icons'
+import {
+  ArrowRight,
+  Blossom,
+  SproutIcon,
+  TruckIcon,
+  ChatIcon,
+  PhoneIcon,
+  SmsIcon,
+} from '../components/icons'
 import styles from './ProductDetail.module.css'
 
 /** 상품 상세 */
@@ -27,8 +35,8 @@ export default function ProductDetail() {
 
   const isQuote = product.price === null
   const soldOut = product.status === '품절'
+  const hasOptions = !!product.options?.length
 
-  // 견적 폼으로 상품명·규격 전달 (Contact 페이지가 ?product=/?spec= 으로 자동 채움)
   const specHint = [product.grade, product.form !== '-' ? product.form : '']
     .filter(Boolean)
     .join(' ')
@@ -45,8 +53,9 @@ export default function ProductDetail() {
     ['수형', product.form],
     ['수고(높이)', product.height],
     ['재고', soldOut ? '품절' : `${product.stock}주`],
-    ['판매 상태', product.status],
   ]
+  if (product.origin) specs.push(['원산지', product.origin])
+  if (product.release) specs.push(['출고', product.release])
 
   return (
     <section className="section">
@@ -64,7 +73,7 @@ export default function ProductDetail() {
           <div className={styles.gallery}>
             <Placeholder label="상품 대표 사진 준비중" ratio="4 / 3" seed={3} />
             <div className={styles.thumbs}>
-              {[0, 1, 2].map((n) => (
+              {[0, 1, 2, 3, 4].map((n) => (
                 <Placeholder key={n} label="" ratio="1 / 1" seed={n + 5} />
               ))}
             </div>
@@ -83,21 +92,54 @@ export default function ProductDetail() {
             <h1 className={styles.name}>{product.name}</h1>
             <p className={styles.summary}>{product.summary}</p>
 
-            <div className={styles.priceRow}>
-              <span className={`${styles.price} tnum`}>{priceLabel(product.price)}</span>
-              {isQuote && <span className={styles.priceNote}>규격·수량·식재에 따라 달라집니다</span>}
-            </div>
-
-            <table className={styles.specs}>
-              <tbody>
-                {specs.map(([k, v]) => (
-                  <tr key={k}>
-                    <th scope="row">{k}</th>
-                    <td>{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {hasOptions ? (
+              /* 규격 옵션표 (대형목 대표상품) */
+              <div className={styles.optionBox}>
+                <div className={styles.optionHead}>
+                  <span>규격 선택</span>
+                  <span className={styles.optionNote}>규격·수량·식재에 따라 견적</span>
+                </div>
+                <table className={styles.optionTable}>
+                  <thead>
+                    <tr>
+                      <th>규격</th>
+                      <th>수고</th>
+                      <th>재고</th>
+                      <th>가격</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {product.options!.map((o) => (
+                      <tr key={o.spec}>
+                        <td>{o.spec}</td>
+                        <td>{o.height}</td>
+                        <td>{o.stock > 0 ? `${o.stock}주` : '예약'}</td>
+                        <td className={styles.optPrice}>{priceLabel(o.price)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <>
+                <div className={styles.priceRow}>
+                  <span className={`${styles.price} tnum`}>{priceLabel(product.price)}</span>
+                  {isQuote && (
+                    <span className={styles.priceNote}>규격·수량·식재에 따라 달라집니다</span>
+                  )}
+                </div>
+                <table className={styles.specs}>
+                  <tbody>
+                    {specs.map(([k, v]) => (
+                      <tr key={k}>
+                        <th scope="row">{k}</th>
+                        <td>{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
 
             <div className={styles.actions}>
               {isQuote ? (
@@ -130,16 +172,78 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* 설명 */}
-        <div className={styles.desc}>
-          <h2 className={styles.descTitle}>상품 설명</h2>
-          <p>{product.description}</p>
+        {/* 상품 이야기 */}
+        <div className={styles.block}>
+          <h2 className={styles.blockTitle}>
+            <Blossom size={22} /> 상품 이야기
+          </h2>
+          <p className={styles.story}>{product.description}</p>
+        </div>
+
+        {/* 배송·출고 안내 */}
+        <div className={styles.block}>
+          <h2 className={styles.blockTitle}>
+            <TruckIcon width={22} height={22} /> 배송 · 출고 안내
+          </h2>
+          <ul className={styles.shipMethods}>
+            {shippingInfo.methods.map((m) => (
+              <li key={m.label}>
+                <span className={styles.shipLabel}>{m.label}</span>
+                <span>{m.value}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className={styles.shipNotes}>
+            {shippingInfo.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 식재 가이드 */}
+        <div className={styles.block}>
+          <h2 className={styles.blockTitle}>
+            <SproutIcon width={22} height={22} /> 식재 가이드
+          </h2>
+          <p className={styles.blockLead}>나무만 파는 것이 아니라, 잘 자라도록 심는 법까지 알려드립니다.</p>
+          <ol className={styles.guideGrid}>
+            {plantingGuide.map((g) => (
+              <li key={g.step} className={styles.guideStep}>
+                <span className={styles.guideNum}>{g.step}</span>
+                <strong>{g.title}</strong>
+                <p>{g.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* 고객 후기 */}
+        <div className={styles.block}>
+          <h2 className={styles.blockTitle}>
+            <Blossom size={22} /> 고객 후기
+          </h2>
+          <ul className={styles.reviewGrid}>
+            {reviews.map((r) => (
+              <li key={r.name + r.date} className={styles.reviewCard}>
+                <div className={styles.stars} aria-label={`별점 ${r.rating}점`}>
+                  {'★★★★★'.slice(0, r.rating)}
+                  <span className={styles.starsOff}>{'★★★★★'.slice(r.rating)}</span>
+                </div>
+                <p className={styles.reviewText}>{r.text}</p>
+                <div className={styles.reviewMeta}>
+                  <span>{r.name}</span>
+                  <span>· {r.product} · {r.date}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.reviewNote}>※ 예시 후기입니다. 실제 구매 후기로 교체될 예정입니다.</p>
         </div>
 
         {/* 관련 상품 */}
         {related.length > 0 && (
-          <div className={styles.related}>
-            <h2 className={styles.relatedTitle}>같은 카테고리의 다른 상품</h2>
+          <div className={styles.block}>
+            <h2 className={styles.blockTitle}>같은 카테고리의 다른 상품</h2>
             <ul className={styles.relatedGrid}>
               {related.map((p, i) => (
                 <li key={p.id}>
@@ -153,6 +257,32 @@ export default function ProductDetail() {
             </ul>
           </div>
         )}
+
+        {/* 문의 CTA */}
+        <div className={styles.contactCta}>
+          <div>
+            <h2>궁금한 점이 있으신가요?</h2>
+            <p>규격·수량·식재 상담을 편한 방법으로 문의해 주세요.</p>
+          </div>
+          <div className={styles.ctaBtns}>
+            {business.kakaoChannel !== '#' && (
+              <a
+                href={business.kakaoChannel}
+                target="_blank"
+                rel="noreferrer"
+                className={`btn ${styles.kakao}`}
+              >
+                <ChatIcon width={18} height={18} /> 카카오톡
+              </a>
+            )}
+            <a href={`sms:${telDigits}`} className="btn btn-ghost">
+              <SmsIcon width={18} height={18} /> 문자
+            </a>
+            <a href={`tel:${telDigits}`} className="btn btn-primary">
+              <PhoneIcon width={18} height={18} /> 전화
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

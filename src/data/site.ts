@@ -101,6 +101,14 @@ export const productCategories: ProductCategory[] = [
  * ⚠️ 사진·가격·재고는 예시값. 추후 실제 데이터로 교체하고, 파트 5에서 구글 시트와 연동.
  * price: null = 견적 문의 상품 (대형목 등)
  */
+/** 규격 옵션 (대형목 대표상품의 규격별 표) */
+export interface ProductOption {
+  spec: string // 규격 (예: R9, R11)
+  height: string // 수고
+  stock: number
+  price: number | null // null = 견적
+}
+
 export interface Product {
   id: string
   name: string
@@ -114,22 +122,36 @@ export interface Product {
   status: '판매중' | '예약분양' | '품절'
   summary: string
   description: string
+  /** 출고시기 */
+  release?: '즉시출고' | '예약분양'
+  /** 원산지 */
+  origin?: string
+  /** 규격 옵션표 (있으면 대표상품으로 규격별 선택 표시) */
+  options?: ProductOption[]
 }
 
 export const products: Product[] = [
   {
     id: 'r12-jogyeong',
-    name: '수사해당화 R12 조경수급 성목',
+    name: '수사해당화 조경수급 성목 (규격 선택)',
     category: 'r10',
-    grade: 'R12',
-    form: '외목대',
-    height: '약 3.0m',
+    grade: 'R9~R12',
+    form: '외목대·다간',
+    height: '약 2.4~3.0m',
     price: null,
-    stock: 8,
+    stock: 21,
     status: '판매중',
-    summary: '대형 조경 현장에 어울리는 풍성한 수형의 성목입니다.',
+    release: '예약분양',
+    origin: '국내산 · 농장 직송',
+    summary: '대형 조경 현장에 어울리는 풍성한 수형의 성목입니다. 원하시는 규격을 골라 견적을 문의하세요.',
     description:
       '오랜 기간 농장에서 정성껏 가꾼 대형 조경수급 수사해당화입니다. 관공서·공원·전원주택 조경에 적합하며, 식재 및 운반은 별도 견적으로 협의합니다.',
+    options: [
+      { spec: 'R9 외목대', height: '약 2.4m', stock: 6, price: null },
+      { spec: 'R11 다간', height: '약 2.8m', stock: 5, price: null },
+      { spec: 'R12 외목대', height: '약 3.0m', stock: 8, price: null },
+      { spec: 'R12 다간(특)', height: '약 3.2m', stock: 2, price: null },
+    ],
   },
   {
     id: 'r11-dagan',
@@ -155,6 +177,8 @@ export const products: Product[] = [
     price: 180000,
     stock: 14,
     status: '판매중',
+    release: '즉시출고',
+    origin: '국내산 · 농장 직송',
     summary: '마당·정원에 알맞은 균형 잡힌 중대형목.',
     description:
       '전원주택 마당이나 정원에 알맞은 크기의 수사해당화입니다. 단정한 외목대 수형으로 어디에 심어도 잘 어울립니다.',
@@ -182,6 +206,8 @@ export const products: Product[] = [
     price: 90000,
     stock: 22,
     status: '판매중',
+    release: '즉시출고',
+    origin: '국내산 · 농장 직송',
     summary: '작은 마당에도 부담 없는 인기 규격.',
     description:
       '가장 많이 찾는 규격으로, 작은 마당이나 텃밭 가장자리에 심기 좋습니다. 가성비가 뛰어납니다.',
@@ -196,6 +222,8 @@ export const products: Product[] = [
     price: 70000,
     stock: 30,
     status: '판매중',
+    release: '즉시출고',
+    origin: '국내산 · 농장 직송',
     summary: '입문용으로 적당한 다간 묘목.',
     description: '처음 수사해당화를 키워보는 분께 추천하는 다간 묘목입니다.',
   },
@@ -330,6 +358,69 @@ export const contentLinks: ContentLink[] = [
     title: '월별 식재 · 교육 일정',
     desc: '월별 농장의 식재 일정과 교육 일정을 한눈에 확인하고 미리 신청할 수 있습니다.',
     href: '/schedule',
+  },
+]
+
+/**
+ * 배송·출고 안내 (상품 상세 공용)
+ * ⚠️ 더미 문구 — 실제 배송 정책 확정 후 교체.
+ */
+export const shippingInfo = {
+  methods: [
+    { label: '소형·묘목', value: '택배 배송' },
+    { label: '중·대형목', value: '화물·용달 (크기·지역별 차등)' },
+  ],
+  notes: [
+    '배송비는 상품 가격에 포함되지 않으며, 구매자 부담입니다.',
+    '대형목 운반·하차·식재는 별도 견적으로 협의합니다.',
+    '즉시출고 상품은 결제 확인 후 순차 발송, 예약분양은 식재 시즌에 맞춰 출고됩니다.',
+  ],
+} as const
+
+/** 식재 가이드 (상품 상세 공용) — 심는 법 스텝 */
+export interface PlantingStep {
+  step: number
+  title: string
+  desc: string
+}
+
+export const plantingGuide: PlantingStep[] = [
+  { step: 1, title: '구덩이 파기', desc: '뿌리분보다 1.5~2배 넓고 깊게 파고, 바닥을 부드럽게 풀어 줍니다.' },
+  { step: 2, title: '심고 흙 채우기', desc: '나무를 곧게 세운 뒤 상토를 섞어 채우고, 뿌리 사이 빈 공간이 없게 눌러 줍니다.' },
+  { step: 3, title: '물집 만들고 물주기', desc: '둘레에 흙 둑을 쌓아 물집을 만들고, 첫 물은 충분히 흠뻑 줍니다.' },
+  { step: 4, title: '지주대 고정', desc: '바람에 흔들리지 않도록 지주대를 세워 묶고, 활착까지 주기적으로 관리합니다.' },
+]
+
+/** 고객 후기 (상품 상세 공용) — 더미 데이터, 실제 후기로 교체 */
+export interface Review {
+  name: string
+  rating: number // 1~5
+  text: string
+  date: string
+  product: string
+}
+
+export const reviews: Review[] = [
+  {
+    name: '김○○',
+    rating: 5,
+    text: '마당에 R9 한 그루 심었는데 봄에 꽃이 정말 예뻐요. 심는 법도 친절히 알려주셔서 초보도 잘 키우고 있습니다.',
+    date: '2026-04',
+    product: '수사해당화 R9 정원목',
+  },
+  {
+    name: '이○○',
+    rating: 5,
+    text: '조경 현장에 대형목 여러 주 납품받았습니다. 규격 안내가 정확하고 수형이 좋아 만족합니다.',
+    date: '2026-03',
+    product: '조경수급 성목',
+  },
+  {
+    name: '박○○',
+    rating: 4,
+    text: '묘목이 튼튼하게 잘 왔어요. 포장도 꼼꼼했습니다. 다음엔 더 큰 규격으로 주문하려고요.',
+    date: '2026-05',
+    product: '수사해당화 R5 다간 묘목',
   },
 ]
 
