@@ -128,6 +128,8 @@ export interface Product {
   origin?: string
   /** 규격 옵션표 (있으면 대표상품으로 규격별 선택 표시) */
   options?: ProductOption[]
+  /** 뿌리 채로 나오는 1년생 묘목 여부 (분 없음) — 식재 가이드가 묘목용으로 바뀜 */
+  bareRoot?: boolean
 }
 
 export const products: Product[] = [
@@ -228,8 +230,25 @@ export const products: Product[] = [
     description: '처음 수사해당화를 키워보는 분께 추천하는 다간 묘목입니다.',
   },
   {
+    id: 'r1-myomok',
+    name: '수사해당화 R1 접목 1년생 묘목',
+    category: 'r5under',
+    grade: 'R1',
+    form: '접목 1년생',
+    height: '약 0.6~0.8m',
+    price: 12000,
+    stock: 60,
+    status: '판매중',
+    release: '즉시출고',
+    origin: '국내산 · 농장 직송',
+    bareRoot: true,
+    summary: '분 없이 뿌리 채로 나오는 1년생 접목 묘목. 부담 없이 시작하는 입문용입니다.',
+    description:
+      '접목한 지 1년 된 어린 묘목으로, 분(흙덩이) 없이 뿌리 채로 보내드립니다. 값이 저렴해 여러 그루를 심거나 처음 키워보시는 분께 좋습니다. 뿌리가 마르지 않게 받은 즉시 심어 주세요.',
+  },
+  {
     id: 'r3-myomok',
-    name: '수사해당화 R3 묘목',
+    name: '수사해당화 R3 분달이',
     category: 'r5under',
     grade: 'R3',
     form: '외목대',
@@ -237,9 +256,9 @@ export const products: Product[] = [
     price: 35000,
     stock: 0,
     status: '품절',
-    summary: '소형 입문용 묘목 (다음 시즌 예약).',
+    summary: '소형 분달이 (다음 시즌 예약).',
     description:
-      '가장 작은 규격의 입문용 묘목입니다. 현재 재고가 소진되어 다음 식재 시즌 예약 분양으로 진행됩니다.',
+      '가장 작은 규격의 분달이(뿌리분 포함)입니다. 현재 재고가 소진되어 다음 식재 시즌 예약 분양으로 진행됩니다.',
   },
   {
     id: 'spring-reserve',
@@ -388,6 +407,14 @@ export const plantingGuide: PlantingStep[] = [
   { step: 2, title: '심고 흙 채우기', desc: '나무를 곧게 세운 뒤 상토를 섞어 채우고, 뿌리 사이 빈 공간이 없게 눌러 줍니다.' },
   { step: 3, title: '물집 만들고 물주기', desc: '둘레에 흙 둑을 쌓아 물집을 만들고, 첫 물은 충분히 흠뻑 줍니다.' },
   { step: 4, title: '지주대 고정', desc: '바람에 흔들리지 않도록 지주대를 세워 묶고, 활착까지 주기적으로 관리합니다.' },
+]
+
+/** 1년생 묘목(뿌리 채) 식재 가이드 — bareRoot 상품에 사용 */
+export const plantingGuideSeedling: PlantingStep[] = [
+  { step: 1, title: '뿌리 채로 수령', desc: '1년생 묘목은 분(흙덩이) 없이 뿌리 채로 옵니다. 뿌리가 마르지 않게 그늘에 두고 되도록 바로 심습니다.' },
+  { step: 2, title: '상처난 뿌리 정리', desc: '부러지거나 상한 뿌리 끝을 전지가위로 깔끔히 잘라 줍니다. 그래야 새 뿌리가 잘 납니다.' },
+  { step: 3, title: '접목부위까지 심기', desc: '접목한 부위가 흙에 살짝 묻히도록 깊이를 맞춰 심고, 뿌리를 펴서 흙으로 덮어 눌러 줍니다.' },
+  { step: 4, title: '물집·물주기', desc: '둘레에 물집을 만들고 첫 물을 흠뻑 줍니다. 이후 관리는 일반 나무와 같습니다.' },
 ]
 
 /** 수사해당화 특징 요약 (상품 상세 공용) */

@@ -262,11 +262,23 @@ export function IlloStoryMeasure() {
       <text x="352" y="178" fontSize="15" fontWeight="700" fill={C.ink}>
         H
       </text>
-      {/* 근원경 R */}
-      <line x1="136" y1="238" x2="160" y2="238" stroke={C.mute} strokeWidth="2" markerEnd="url(#ms-ar)" />
-      <line x1="204" y1="238" x2="180" y2="238" stroke={C.mute} strokeWidth="2" markerEnd="url(#ms-ar)" />
-      <text x="170" y="226" textAnchor="middle" fontSize="14" fontWeight="700" fill={C.ink}>
-        R
+      {/* 근원경 R — 밑동 지름 (목대 밖, 아래쪽에 표시) */}
+      <line x1="163" y1="250" x2="163" y2="264" stroke={C.mute} strokeWidth="1.6" />
+      <line x1="177" y1="250" x2="177" y2="264" stroke={C.mute} strokeWidth="1.6" />
+      <line
+        x1="163"
+        y1="260"
+        x2="177"
+        y2="260"
+        stroke={C.mute}
+        strokeWidth="2"
+        markerStart="url(#ms-ar)"
+        markerEnd="url(#ms-ar)"
+      />
+      <line x1="178" y1="260" x2="200" y2="260" stroke={C.line} strokeWidth="1.2" strokeDasharray="3 3" />
+      <rect x="200" y="249" width="68" height="22" rx="11" fill="#fff" stroke={C.line} />
+      <text x="234" y="264" textAnchor="middle" fontSize="13" fontWeight="700" fill={C.ink}>
+        근원경 R
       </text>
     </svg>
   )
@@ -532,7 +544,103 @@ export function IcoPlanted() {
   )
 }
 
+/* ========= 1년생 묘목(뿌리 채) 식재 가이드 ========= */
+
+/** 1. 뿌리 채로 수령 (분 없음) */
+export function IlloSeedBareRoot() {
+  return (
+    <svg {...svgProps('0 0 400 300', '분 없이 뿌리 채로 온 1년생 묘목')}>
+      <rect width="400" height="300" fill={C.bgGreen} />
+      <circle cx="66" cy="58" r="28" fill="#fbe3ed" />
+      {/* 줄기 */}
+      <path d="M200 68 C199 106 201 138 200 176" stroke={C.trunk} strokeWidth="6" fill="none" strokeLinecap="round" />
+      {/* 상단 잎·꽃 */}
+      <circle cx="200" cy="60" r="15" fill={C.pink1} />
+      <Blossom5 x={200} y={58} s={0.68} />
+      <Leaf x={178} y={74} r={-20} s={0.78} />
+      <Leaf x={222} y={74} r={18} s={0.78} />
+      {/* 노출된 뿌리 */}
+      <g stroke="#9a7248" strokeWidth={3} fill="none" strokeLinecap="round">
+        <path d="M200 176 C199 200 198 220 197 240" />
+        <path d="M200 178 C182 196 170 210 160 230" />
+        <path d="M200 178 C218 196 230 210 240 230" />
+        <path d="M200 178 C192 200 186 216 182 236" />
+        <path d="M200 178 C208 200 214 216 218 236" />
+      </g>
+      <g stroke="#b08a5e" strokeWidth={1.5} fill="none" strokeLinecap="round">
+        <path d="M182 232 l-7 6 M218 232 l7 6 M160 226 l-6 5 M240 226 l6 5" />
+      </g>
+      <Caption text="분 없이 뿌리 채로 나옵니다" w={218} />
+    </svg>
+  )
+}
+
+/** 2. 상처난 뿌리 정리 (전지가위) */
+export function IlloSeedTrim() {
+  return (
+    <svg {...svgProps('0 0 400 300', '상처난 뿌리를 전지가위로 정리')}>
+      <rect width="400" height="300" fill={C.bgGreen} />
+      {/* 줄기 */}
+      <path d="M150 60 C149 100 151 132 150 168" stroke={C.trunk} strokeWidth="6" fill="none" strokeLinecap="round" />
+      <circle cx="150" cy="54" r="15" fill={C.pink1} />
+      <Blossom5 x={150} y={52} s={0.65} />
+      <Leaf x={130} y={66} r={-20} s={0.75} />
+      <Leaf x={172} y={66} r={18} s={0.75} />
+      {/* 뿌리 */}
+      <g stroke="#9a7248" strokeWidth={3} fill="none" strokeLinecap="round">
+        <path d="M150 168 C149 190 148 208 147 226" />
+        <path d="M150 170 C132 186 122 200 114 218" />
+        <path d="M150 170 C170 186 190 198 212 210" />
+        <path d="M150 170 C158 190 162 206 164 224" />
+      </g>
+      {/* 잘린 조각 */}
+      <path d="M252 244 q10 5 20 -2" stroke="#9a7248" strokeWidth={3} fill="none" strokeLinecap="round" />
+      {/* 전지가위 */}
+      <g transform="translate(244 196) rotate(-22)">
+        <path d="M0 0 L-5 -44 Q1 -49 6 -44 L3 0 Z" fill={C.steel} stroke="#7c8781" strokeWidth="1" />
+        <path d="M0 0 L6 -42 Q0 -47 -4 -42 L-2 0 Z" fill="#cdd5cf" stroke="#7c8781" strokeWidth="1" />
+        <path d="M0 0 C-8 12 -18 16 -13 30" stroke={C.green} strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M0 0 C8 12 18 16 13 30" stroke="#e07a52" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <circle r="3.2" fill="#5a6560" />
+      </g>
+      <Caption text="상처난 뿌리를 전지가위로 정리" w={244} />
+    </svg>
+  )
+}
+
+/** 3. 접목부위까지 심기 */
+export function IlloSeedGraft() {
+  return (
+    <svg {...svgProps('0 0 400 300', '접목부위까지 심기')}>
+      <rect width="400" height="300" fill={C.bgGreen} />
+      <rect y="204" width="400" height="96" fill={C.soil} />
+      <rect y="204" width="400" height="14" fill={C.grass} />
+      {/* 심긴 줄기 */}
+      <path d="M200 150 C199 174 201 190 200 244" stroke={C.trunk} strokeWidth="6" fill="none" strokeLinecap="round" />
+      {/* 상단 */}
+      <circle cx="200" cy="138" r="20" fill={C.pink1} />
+      <circle cx="178" cy="148" r="12" fill={C.pink2} />
+      <circle cx="222" cy="148" r="12" fill={C.pink2} />
+      <Blossom5 x={200} y={138} s={0.8} />
+      <Blossom5 x={180} y={150} s={0.58} />
+      <Leaf x={224} y={150} r={18} s={0.75} />
+      {/* 접목부위 (혹) — 흙 경계 부근 */}
+      <ellipse cx="200" cy="200" rx="5.5" ry="4" fill="#8a5a3a" />
+      <path d="M194 200 q6 -5 12 0" stroke="#7a4a2e" strokeWidth="1.6" fill="none" />
+      {/* 라벨 */}
+      <line x1="134" y1="182" x2="195" y2="199" stroke={C.mute} strokeWidth="1.4" strokeDasharray="3 3" />
+      <circle cx="195" cy="199" r="2.4" fill={C.mute} />
+      <rect x="56" y="171" width="80" height="22" rx="11" fill="#fff" stroke={C.line} />
+      <text x="96" y="186" textAnchor="middle" fontSize="13" fontWeight="700" fill={C.ink}>
+        접목부위
+      </text>
+      <Caption text="접목부위까지 심기" w={186} />
+    </svg>
+  )
+}
+
 /* 묶음 내보내기 (순서 = 데이터 스텝 순서) */
 export const storyIllos = [IlloStoryBloom, IlloStoryMeasure, IlloStoryForms] as const
 export const guideIllos = [IlloGuideDig, IlloGuidePlant, IlloGuideWater, IlloGuideStake] as const
+export const guideSeedlingIllos = [IlloSeedBareRoot, IlloSeedTrim, IlloSeedGraft, IlloGuideWater] as const
 export const deliveryIcons = [IcoOrder, IcoDigup, IcoPack, IcoTruck, IcoPlanted] as const

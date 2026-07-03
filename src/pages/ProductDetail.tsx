@@ -4,13 +4,20 @@ import {
   business,
   shippingInfo,
   plantingGuide,
+  plantingGuideSeedling,
   speciesFeatures,
   speciesStory,
   deliverySteps,
   careTips,
 } from '../data/site'
 import Placeholder from '../components/Placeholder'
-import { IlloBloomHero, storyIllos, guideIllos, deliveryIcons } from '../components/illustrations'
+import {
+  IlloBloomHero,
+  storyIllos,
+  guideIllos,
+  guideSeedlingIllos,
+  deliveryIcons,
+} from '../components/illustrations'
 import { priceLabel, statusKey } from './Products'
 import {
   ArrowRight,
@@ -47,6 +54,10 @@ export default function ProductDetail() {
   const soldOut = product.status === '품절'
   const hasOptions = !!product.options?.length
   const hasStore = business.smartStore !== '#'
+
+  // 1년생 묘목(뿌리 채)이면 묘목용 식재 가이드로 교체
+  const guide = product.bareRoot ? plantingGuideSeedling : plantingGuide
+  const guideIllustrations = product.bareRoot ? guideSeedlingIllos : guideIllos
 
   const specHint = [product.grade, product.form !== '-' ? product.form : '']
     .filter(Boolean)
@@ -263,8 +274,8 @@ export default function ProductDetail() {
             나무만 파는 것이 아니라, 잘 자라도록 심는 법과 관리 노하우까지 함께 알려드립니다.
           </p>
           <ol className={styles.guideGrid}>
-            {plantingGuide.map((g) => {
-              const Illo = guideIllos[(g.step - 1) % guideIllos.length]
+            {guide.map((g) => {
+              const Illo = guideIllustrations[(g.step - 1) % guideIllustrations.length]
               return (
                 <li key={g.step} className={styles.guideStep}>
                   <Illo />
