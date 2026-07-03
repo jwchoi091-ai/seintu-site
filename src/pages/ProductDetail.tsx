@@ -10,6 +10,7 @@ import {
   careTips,
 } from '../data/site'
 import Placeholder from '../components/Placeholder'
+import { IlloBloomHero, storyIllos, guideIllos, deliveryIcons } from '../components/illustrations'
 import { priceLabel, statusKey } from './Products'
 import {
   ArrowRight,
@@ -187,20 +188,23 @@ export default function ProductDetail() {
           <p className={styles.story}>{product.description}</p>
 
           <div className={styles.storyHero}>
-            <Placeholder label="만개한 수사해당화 · 사진 준비중" ratio="16 / 9" seed={12} />
+            <IlloBloomHero />
           </div>
 
-          {speciesStory.map((s, i) => (
-            <div key={s.title} className={`${styles.featureRow} ${i % 2 ? styles.flip : ''}`}>
-              <div className={styles.featImg}>
-                <Placeholder label="사진 준비중" ratio="4 / 3" seed={20 + i} />
+          {speciesStory.map((s, i) => {
+            const Illo = storyIllos[i % storyIllos.length]
+            return (
+              <div key={s.title} className={`${styles.featureRow} ${i % 2 ? styles.flip : ''}`}>
+                <div className={styles.featImg}>
+                  <Illo />
+                </div>
+                <div className={styles.featText}>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
               </div>
-              <div className={styles.featText}>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </div>
-            </div>
-          ))}
+            )
+          })}
 
           <ul className={styles.featChips}>
             {speciesFeatures.map((f) => (
@@ -227,13 +231,20 @@ export default function ProductDetail() {
           </ul>
 
           <ol className={styles.deliverySteps}>
-            {deliverySteps.map((d) => (
-              <li key={d.step}>
-                <span className={styles.deliveryNum}>{d.step}</span>
-                <strong>{d.title}</strong>
-                <p>{d.desc}</p>
-              </li>
-            ))}
+            {deliverySteps.map((d) => {
+              const Ico = deliveryIcons[(d.step - 1) % deliveryIcons.length]
+              return (
+                <li key={d.step}>
+                  <span className={styles.deliveryIcon}>
+                    <Ico />
+                  </span>
+                  <strong>
+                    {d.step}. {d.title}
+                  </strong>
+                  <p>{d.desc}</p>
+                </li>
+              )
+            })}
           </ol>
 
           <ul className={styles.shipNotes}>
@@ -252,16 +263,19 @@ export default function ProductDetail() {
             나무만 파는 것이 아니라, 잘 자라도록 심는 법과 관리 노하우까지 함께 알려드립니다.
           </p>
           <ol className={styles.guideGrid}>
-            {plantingGuide.map((g) => (
-              <li key={g.step} className={styles.guideStep}>
-                <Placeholder label="" ratio="4 / 3" seed={30 + g.step} />
-                <div className={styles.guideBody}>
-                  <span className={styles.guideNum}>{g.step}</span>
-                  <strong>{g.title}</strong>
-                  <p>{g.desc}</p>
-                </div>
-              </li>
-            ))}
+            {plantingGuide.map((g) => {
+              const Illo = guideIllos[(g.step - 1) % guideIllos.length]
+              return (
+                <li key={g.step} className={styles.guideStep}>
+                  <Illo />
+                  <div className={styles.guideBody}>
+                    <span className={styles.guideNum}>{g.step}</span>
+                    <strong>{g.title}</strong>
+                    <p>{g.desc}</p>
+                  </div>
+                </li>
+              )
+            })}
           </ol>
 
           <h3 className={styles.subTitle}>심은 뒤 관리 팁</h3>

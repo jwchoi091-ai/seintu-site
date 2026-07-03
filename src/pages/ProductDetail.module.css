@@ -211,6 +211,13 @@
   border-radius: var(--r-lg);
   overflow: hidden;
 }
+.storyHero svg,
+.featImg svg,
+.guideStep > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 /* 이미지 + 텍스트 교차 블록 */
 .featureRow {
@@ -312,18 +319,14 @@
   font-weight: 800;
   z-index: 1;
 }
-.deliveryNum {
-  display: inline-flex;
-  align-items: center;
+.deliveryIcon {
+  display: flex;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green-600);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.9rem;
   margin-bottom: 10px;
+}
+.deliveryIcon svg {
+  width: 44px;
+  height: 44px;
 }
 .deliverySteps strong {
   display: block;
