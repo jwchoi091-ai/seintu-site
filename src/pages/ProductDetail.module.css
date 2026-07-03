@@ -206,6 +206,63 @@
   line-height: 1.85;
   max-width: 72ch;
 }
+.storyHero {
+  margin: 24px 0 8px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+/* 이미지 + 텍스트 교차 블록 */
+.featureRow {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+}
+.featImg {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.flip .featImg {
+  order: 2;
+}
+.featText h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--green-700);
+}
+.featText p {
+  color: var(--ink-2);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* 특징 요약 칩 */
+.featChips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 34px;
+}
+.featChips li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 18px;
+  background: var(--blossom-50);
+  border: 1px solid var(--blossom-100);
+  border-radius: var(--r-md);
+}
+.featChips span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blossom-700);
+}
+.featChips strong {
+  font-size: 1.02rem;
+  color: var(--ink);
+}
 
 /* ---------- 배송·출고 ---------- */
 .shipMethods {
@@ -229,6 +286,56 @@
   font-weight: 700;
   color: var(--green-700);
 }
+/* 배송 과정 5단계 */
+.deliverySteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 8px 0 24px;
+}
+.deliverySteps li {
+  position: relative;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 18px 14px;
+  text-align: center;
+}
+.deliverySteps li:not(:last-child)::after {
+  content: '›';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--green-400);
+  font-size: 1.3rem;
+  font-weight: 800;
+  z-index: 1;
+}
+.deliveryNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green-600);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.deliverySteps strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.deliverySteps p {
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .shipNotes {
   display: flex;
   flex-direction: column;
@@ -263,7 +370,10 @@
   background: var(--green-50);
   border: 1px solid var(--green-100);
   border-radius: var(--r-lg);
-  padding: 20px 18px;
+  overflow: hidden;
+}
+.guideBody {
+  padding: 16px 18px 20px;
 }
 .guideNum {
   display: inline-flex;
@@ -289,48 +399,53 @@
   line-height: 1.6;
 }
 
-/* ---------- 후기 ---------- */
-.reviewGrid {
+/* 관리 팁 */
+.subTitle {
+  font-size: 1.1rem;
+  margin: 34px 0 16px;
+}
+.careTips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
-.reviewCard {
-  background: var(--canvas);
+.careCard {
+  padding: 20px;
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
+  background: var(--canvas);
 }
-.stars {
-  color: var(--amber);
-  font-size: 1rem;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
+.careCard strong {
+  display: block;
+  color: var(--green-700);
+  margin-bottom: 8px;
+  font-size: 1.02rem;
 }
-.starsOff {
-  color: var(--hairline-strong);
-}
-.reviewText {
+.careCard p {
   color: var(--ink-2);
   line-height: 1.65;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
 }
-.reviewMeta {
-  margin-top: 14px;
-  font-size: 0.84rem;
-  color: var(--ink-faint);
+
+/* ---------- 구매 후기 (스마트스토어 연동 안내) ---------- */
+.reviewNotice {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   flex-wrap: wrap;
+  padding: 22px 26px;
+  background: var(--canvas-soft);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-lg);
 }
-.reviewMeta span:first-child {
-  font-weight: 700;
+.reviewNotice p {
   color: var(--ink-2);
+  font-size: 1rem;
 }
-.reviewNote {
-  margin-top: 14px;
-  font-size: 0.84rem;
+.reviewSoon {
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--ink-faint);
 }
 
@@ -418,11 +533,22 @@
     gap: 28px;
   }
   .relatedGrid,
-  .reviewGrid {
+  .guideGrid,
+  .careTips {
     grid-template-columns: repeat(2, 1fr);
   }
-  .guideGrid {
+  .featureRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .flip .featImg {
+    order: 0;
+  }
+  .deliverySteps {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .deliverySteps li:not(:last-child)::after {
+    content: none;
   }
   .contactCta {
     flex-direction: column;
@@ -434,8 +560,11 @@
     flex: 1 1 100%;
   }
   .relatedGrid,
-  .reviewGrid {
+  .careTips {
     grid-template-columns: 1fr;
+  }
+  .featChips {
+    grid-template-columns: repeat(2, 1fr);
   }
   .thumbs {
     grid-template-columns: repeat(5, 1fr);

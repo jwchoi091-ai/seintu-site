@@ -391,37 +391,51 @@ export const plantingGuide: PlantingStep[] = [
   { step: 4, title: '지주대 고정', desc: '바람에 흔들리지 않도록 지주대를 세워 묶고, 활착까지 주기적으로 관리합니다.' },
 ]
 
-/** 고객 후기 (상품 상세 공용) — 더미 데이터, 실제 후기로 교체 */
-export interface Review {
-  name: string
-  rating: number // 1~5
-  text: string
-  date: string
-  product: string
+/** 수사해당화 특징 요약 (상품 상세 공용) */
+export const speciesFeatures: { label: string; value: string }[] = [
+  { label: '개화 시기', value: '4~5월' },
+  { label: '수형', value: '외목대 · 다간' },
+  { label: '환경', value: '양지 · 반양지' },
+  { label: '특성', value: '낙엽활엽 소교목' },
+  { label: '내한성', value: '강함 · 전국 식재' },
+  { label: '용도', value: '정원수 · 조경수' },
+]
+
+/** 상품 이야기 리치 블록 (상품 상세 공용) — 이미지와 번갈아 배치 */
+export interface StoryBlock {
+  title: string
+  desc: string
 }
 
-export const reviews: Review[] = [
+export const speciesStory: StoryBlock[] = [
   {
-    name: '김○○',
-    rating: 5,
-    text: '마당에 R9 한 그루 심었는데 봄에 꽃이 정말 예뻐요. 심는 법도 친절히 알려주셔서 초보도 잘 키우고 있습니다.',
-    date: '2026-04',
-    product: '수사해당화 R9 정원목',
+    title: '봄이면 온 가지에 분홍 꽃',
+    desc: '수사해당화는 4~5월이면 늘어진 가지마다 연분홍 꽃이 폭포처럼 피어납니다. 만개한 나무 한 그루가 마당 전체의 분위기를 바꿉니다. 꽃이 진 뒤에도 단정한 잎과 수형으로 사계절 보기 좋습니다.',
   },
   {
-    name: '이○○',
-    rating: 5,
-    text: '조경 현장에 대형목 여러 주 납품받았습니다. 규격 안내가 정확하고 수형이 좋아 만족합니다.',
-    date: '2026-03',
-    product: '조경수급 성목',
+    title: '정직하게 분류한 규격',
+    desc: '근원경(R)과 수고·수형을 실측해 있는 그대로 안내합니다. 사진과 규격이 다르지 않도록 농장에서 직접 확인하고 보내드립니다. 처음 심는 분께는 환경에 맞는 규격을 함께 골라 드립니다.',
   },
   {
-    name: '박○○',
-    rating: 4,
-    text: '묘목이 튼튼하게 잘 왔어요. 포장도 꼼꼼했습니다. 다음엔 더 큰 규격으로 주문하려고요.',
-    date: '2026-05',
-    product: '수사해당화 R5 다간 묘목',
+    title: '심는 곳을 가리지 않는 수형',
+    desc: '외목대는 곧고 단정하게, 다간은 여러 줄기로 풍성하게 — 마당·정원·전원주택·조경 현장 어디에 심어도 잘 어울립니다. 작은 묘목부터 대형 조경수급 성목까지 폭넓게 준비되어 있습니다.',
   },
+]
+
+/** 배송 과정 (상품 상세 공용) */
+export const deliverySteps: { step: number; title: string; desc: string }[] = [
+  { step: 1, title: '주문·견적 확인', desc: '스토어 주문 또는 견적 상담으로 규격·수량을 확정합니다.' },
+  { step: 2, title: '굴취·분뜨기', desc: '출고 직전 농장에서 뿌리분을 정성껏 떠서 준비합니다.' },
+  { step: 3, title: '포장·상차', desc: '가지와 뿌리분이 상하지 않게 포장해 상차합니다.' },
+  { step: 4, title: '배송', desc: '소형은 택배, 대형목은 화물·용달로 안전하게 보냅니다.' },
+  { step: 5, title: '수령·식재', desc: '받으신 뒤 되도록 빠르게 식재하고 물을 충분히 줍니다.' },
+]
+
+/** 심은 뒤 관리 팁 (상품 상세 공용) */
+export const careTips: { title: string; desc: string }[] = [
+  { title: '물주기', desc: '심은 직후 한 달은 흙이 마르지 않게, 이후 여름 가뭄철엔 주 1~2회 흠뻑 줍니다.' },
+  { title: '거름·전정', desc: '이른 봄에 밑거름을 주고, 꽃이 진 뒤 웃자란 가지를 정리하면 수형이 좋아집니다.' },
+  { title: '월동', desc: '첫 겨울은 뿌리 주변을 짚·낙엽으로 멀칭해 보온하면 활착에 도움이 됩니다.' },
 ]
 
 /** 자주 묻는 질문 (문의 페이지) — 사장님이 이 배열만 고치면 됨 */

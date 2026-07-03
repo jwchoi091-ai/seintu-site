@@ -1,5 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
-import { products, business, shippingInfo, plantingGuide, reviews } from '../data/site'
+import {
+  products,
+  business,
+  shippingInfo,
+  plantingGuide,
+  speciesFeatures,
+  speciesStory,
+  deliverySteps,
+  careTips,
+} from '../data/site'
 import Placeholder from '../components/Placeholder'
 import { priceLabel, statusKey } from './Products'
 import {
@@ -36,6 +45,7 @@ export default function ProductDetail() {
   const isQuote = product.price === null
   const soldOut = product.status === '품절'
   const hasOptions = !!product.options?.length
+  const hasStore = business.smartStore !== '#'
 
   const specHint = [product.grade, product.form !== '-' ? product.form : '']
     .filter(Boolean)
@@ -52,7 +62,6 @@ export default function ProductDetail() {
     ['근원 규격', product.grade],
     ['수형', product.form],
     ['수고(높이)', product.height],
-    ['재고', soldOut ? '품절' : `${product.stock}주`],
   ]
   if (product.origin) specs.push(['원산지', product.origin])
   if (product.release) specs.push(['출고', product.release])
@@ -104,7 +113,6 @@ export default function ProductDetail() {
                     <tr>
                       <th>규격</th>
                       <th>수고</th>
-                      <th>재고</th>
                       <th>가격</th>
                     </tr>
                   </thead>
@@ -113,7 +121,6 @@ export default function ProductDetail() {
                       <tr key={o.spec}>
                         <td>{o.spec}</td>
                         <td>{o.height}</td>
-                        <td>{o.stock > 0 ? `${o.stock}주` : '예약'}</td>
                         <td className={styles.optPrice}>{priceLabel(o.price)}</td>
                       </tr>
                     ))}
@@ -178,6 +185,31 @@ export default function ProductDetail() {
             <Blossom size={22} /> 상품 이야기
           </h2>
           <p className={styles.story}>{product.description}</p>
+
+          <div className={styles.storyHero}>
+            <Placeholder label="만개한 수사해당화 · 사진 준비중" ratio="16 / 9" seed={12} />
+          </div>
+
+          {speciesStory.map((s, i) => (
+            <div key={s.title} className={`${styles.featureRow} ${i % 2 ? styles.flip : ''}`}>
+              <div className={styles.featImg}>
+                <Placeholder label="사진 준비중" ratio="4 / 3" seed={20 + i} />
+              </div>
+              <div className={styles.featText}>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            </div>
+          ))}
+
+          <ul className={styles.featChips}>
+            {speciesFeatures.map((f) => (
+              <li key={f.label}>
+                <span>{f.label}</span>
+                <strong>{f.value}</strong>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* 배송·출고 안내 */}
@@ -193,6 +225,17 @@ export default function ProductDetail() {
               </li>
             ))}
           </ul>
+
+          <ol className={styles.deliverySteps}>
+            {deliverySteps.map((d) => (
+              <li key={d.step}>
+                <span className={styles.deliveryNum}>{d.step}</span>
+                <strong>{d.title}</strong>
+                <p>{d.desc}</p>
+              </li>
+            ))}
+          </ol>
+
           <ul className={styles.shipNotes}>
             {shippingInfo.notes.map((n) => (
               <li key={n}>{n}</li>
@@ -205,39 +248,48 @@ export default function ProductDetail() {
           <h2 className={styles.blockTitle}>
             <SproutIcon width={22} height={22} /> 식재 가이드
           </h2>
-          <p className={styles.blockLead}>나무만 파는 것이 아니라, 잘 자라도록 심는 법까지 알려드립니다.</p>
+          <p className={styles.blockLead}>
+            나무만 파는 것이 아니라, 잘 자라도록 심는 법과 관리 노하우까지 함께 알려드립니다.
+          </p>
           <ol className={styles.guideGrid}>
             {plantingGuide.map((g) => (
               <li key={g.step} className={styles.guideStep}>
-                <span className={styles.guideNum}>{g.step}</span>
-                <strong>{g.title}</strong>
-                <p>{g.desc}</p>
+                <Placeholder label="" ratio="4 / 3" seed={30 + g.step} />
+                <div className={styles.guideBody}>
+                  <span className={styles.guideNum}>{g.step}</span>
+                  <strong>{g.title}</strong>
+                  <p>{g.desc}</p>
+                </div>
               </li>
             ))}
           </ol>
+
+          <h3 className={styles.subTitle}>심은 뒤 관리 팁</h3>
+          <div className={styles.careTips}>
+            {careTips.map((c) => (
+              <div key={c.title} className={styles.careCard}>
+                <strong>{c.title}</strong>
+                <p>{c.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* 고객 후기 */}
+        {/* 구매 후기 (스마트스토어 연동 예정) */}
         <div className={styles.block}>
           <h2 className={styles.blockTitle}>
-            <Blossom size={22} /> 고객 후기
+            <Blossom size={22} /> 구매 후기
           </h2>
-          <ul className={styles.reviewGrid}>
-            {reviews.map((r) => (
-              <li key={r.name + r.date} className={styles.reviewCard}>
-                <div className={styles.stars} aria-label={`별점 ${r.rating}점`}>
-                  {'★★★★★'.slice(0, r.rating)}
-                  <span className={styles.starsOff}>{'★★★★★'.slice(r.rating)}</span>
-                </div>
-                <p className={styles.reviewText}>{r.text}</p>
-                <div className={styles.reviewMeta}>
-                  <span>{r.name}</span>
-                  <span>· {r.product} · {r.date}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.reviewNote}>※ 예시 후기입니다. 실제 구매 후기로 교체될 예정입니다.</p>
+          <div className={styles.reviewNotice}>
+            <p>실제 구매 후기는 네이버 스마트스토어에서 확인하실 수 있습니다.</p>
+            {hasStore ? (
+              <a href={business.smartStore} target="_blank" rel="noreferrer" className="btn btn-primary">
+                스토어 후기 보기 <ArrowRight width={16} height={16} />
+              </a>
+            ) : (
+              <span className={styles.reviewSoon}>스마트스토어 개설 후 연동 예정</span>
+            )}
+          </div>
         </div>
 
         {/* 관련 상품 */}
