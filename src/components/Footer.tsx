@@ -67,7 +67,7 @@ export default function Footer() {
             <span>{business.address}</span>
             <span>{business.tel}</span>
           </p>
-          <p>© {new Date().getFullYear()} {brand.name} ({brand.nameEn}). All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
           <p className={styles.note}>
             ※ 사업자 정보는 등록 준비 중인 예시값입니다. 결제·회원 기능은 네이버 스마트스토어를
             통해 순차 오픈됩니다.

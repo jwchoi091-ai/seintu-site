@@ -1,245 +1,200 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { brand, business, faqs } from '../data/site'
-import PageHeader from '../components/PageHeader'
-import { ChatIcon, PhoneIcon, SmsIcon, QuestionIcon } from '../components/icons'
-import page from './Page.module.css'
+import PageBanner from '../components/PageBanner'
+import { ChatIcon, MailIcon, PhoneIcon, SmsIcon } from '../components/icons'
+import { brand, business, consultSteps, faqs } from '../data/site'
 
-/** form 데이터를 application/x-www-form-urlencoded 문자열로 인코딩 (Netlify Forms 규격) */
-const encode = (data: Record<string, string>) =>
-  Object.keys(data)
-    .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
-    .join('&')
+const isDraft = import.meta.env.MODE === 'draft'
+const serviceOptions = ['나무 구매', '나무 심기(식재)', '정기 관리', '교육·컨설팅', '조경 설계·시공 문의', '아직 잘 모르겠어요']
+const placeOptions = ['단독주택·전원주택', '텃밭·농지', '상가·카페', '공공기관·단체', '기타']
 
 /**
- * 문의하기 — 견적·상담 폼 + 연락처
- * 폼 전송: Netlify Forms (index.html의 숨김 'quote' 폼으로 빌드 감지 → 제출은 사장님 이메일·대시보드로 수집)
- * 상품 상세에서 넘어오면 ?product= / ?spec= 쿼리로 폼이 자동 채워짐.
+ * 시공 및 식재 상담. Netlify Forms로 접수한다.
+ * 칸을 더하거나 이름을 바꾸면 index.html의 숨김 'quote' 폼도 똑같이 고쳐야 내용이 저장된다.
+ * 상품 화면에서 넘어오면 ?product= / ?spec= 값이 문의 내용에 미리 채워진다.
  */
 export default function Contact() {
   const [params] = useSearchParams()
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const product = params.get('product') ?? ''
+  const spec = params.get('spec') ?? ''
+  const tel = business.tel.replace(/[^0-9]/g, '')
+  const hasKakao = business.kakaoChannel !== '#'
 
-  const prefillProduct = params.get('product') ?? ''
-  const prefillSpec = params.get('spec') ?? ''
-
-  const info: { label: string; value: string }[] = [
-    { label: '상호', value: business.company },
-    { label: '전화', value: business.tel },
-    { label: '이메일', value: brand.email },
-    { label: '주소', value: business.address },
-  ]
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
-    const data = new FormData(form)
-    const obj: Record<string, string> = { 'form-name': 'quote' }
-    data.forEach((v, k) => {
-      obj[k] = typeof v === 'string' ? v : ''
-    })
-
+    if (isDraft) {
+      setStatus('sent')
+      return
+    }
+    const body = new URLSearchParams()
+    new FormData(form).forEach((v, k) => body.append(k, String(v)))
     setStatus('sending')
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: encode(obj),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(String(res.status))
-        setStatus('sent')
-        form.reset()
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
       })
-      .catch(() => setStatus('error'))
+      if (!res.ok) throw new Error(String(res.status))
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
-
-  const hasKakao = business.kakaoChannel !== '#'
-  const telDigits = business.tel.replace(/[^0-9]/g, '')
 
   return (
     <>
-      <PageHeader
-        eyebrow="문의하기"
-        title="견적 · 상담 문의"
-        lead="원하시는 규격·수량·식재 환경을 남겨 주시면 알맞은 나무와 식재 방법을 안내해 드립니다. 대량 분양·조경 납품 문의도 환영합니다."
+      <PageBanner
+        title="시공 및 식재 상담"
+        lead="심을 자리와 원하시는 내용을 알려 주시면 알맞은 나무를 안내해 드립니다."
+        image="panel-contact"
       />
 
-      <section className="section">
-        <div className={`container ${page.contactGrid}`}>
-          {/* 폼 */}
-          {status === 'sent' ? (
-            <div className={page.formDone}>
-              <h3>문의가 접수되었습니다 🌸</h3>
-              <p>
-                남겨주신 내용을 확인하는 대로 연락드리겠습니다. 빠른 상담이 필요하시면 아래
-                전화·카카오톡으로 문의해 주세요.
-              </p>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => setStatus('idle')}
-                style={{ marginTop: 6 }}
-              >
-                새 문의 작성하기
-              </button>
-            </div>
-          ) : (
-            <form
-              className={page.form}
-              name="quote"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              onSubmit={handleSubmit}
-            >
-              {/* Netlify 식별용 숨김 필드 + 스팸 방지 허니팟 */}
-              <input type="hidden" name="form-name" value="quote" />
-              <p hidden>
-                <label>
-                  사람이 아니면 입력: <input name="bot-field" />
-                </label>
-              </p>
-
-              {prefillProduct && (
-                <div className={page.prefill}>
-                  <span>문의 상품</span>
-                  <strong>{prefillProduct}</strong>
-                </div>
-              )}
-              <input type="hidden" name="product" value={prefillProduct} />
-
-              <div className={page.row2}>
-                <div className={page.field}>
-                  <label htmlFor="name">성함</label>
-                  <input id="name" name="name" required placeholder="홍길동" />
-                </div>
-                <div className={page.field}>
-                  <label htmlFor="phone">연락처</label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    placeholder="010-0000-0000"
-                  />
-                </div>
-              </div>
-
-              <div className={page.field}>
-                <label htmlFor="spec">희망 규격·수량</label>
-                <input
-                  id="spec"
-                  name="spec"
-                  defaultValue={prefillSpec}
-                  placeholder="예: R8 외목대 5주"
-                />
-              </div>
-
-              <div className={page.row2}>
-                <div className={page.field}>
-                  <label htmlFor="region">식재 지역</label>
-                  <input id="region" name="region" placeholder="예: 충남 예산군" />
-                </div>
-                <div className={page.field}>
-                  <label htmlFor="planting">식재 시공</label>
-                  <select id="planting" name="planting" defaultValue="">
-                    <option value="" disabled>
-                      선택해 주세요
-                    </option>
-                    <option value="나무만 구매">나무만 구매</option>
-                    <option value="식재 시공 필요">식재 시공 필요</option>
-                    <option value="상담 후 결정">상담 후 결정</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className={page.field}>
-                <label htmlFor="message">문의 내용</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="배송·식재 일정, 현장 조건 등 자유롭게 적어 주세요."
-                />
-              </div>
-
-              {status === 'error' && (
-                <p className={page.formError}>
-                  전송 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 전화·이메일로 문의해
-                  주세요.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="btn btn-blossom"
-                style={{ alignSelf: 'flex-start' }}
-                disabled={status === 'sending'}
-              >
-                {status === 'sending' ? '보내는 중…' : '문의 보내기'}
-              </button>
-              <p className={page.formNote}>
-                * 남겨주신 연락처로만 답변에 사용하며, 상담 외 용도로 쓰지 않습니다.
-              </p>
-            </form>
-          )}
-
-          {/* 연락처 */}
-          <aside className={page.infoBox}>
-            <h3>연락처 안내</h3>
-            <ul className={page.infoList}>
-              {info.map((it) => (
-                <li key={it.label}>
-                  <span className={page.infoLabel}>{it.label}</span>
-                  <span className={page.infoValue}>{it.value}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className={page.quickTitle}>바로 상담하기</p>
-            <div className={page.contactBtns}>
-              {hasKakao && (
-                <a
-                  href={business.kakaoChannel}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`btn ${page.kakaoBtn}`}
-                >
-                  <ChatIcon width={18} height={18} /> 카카오톡 상담
-                </a>
-              )}
-              <a href={`sms:${telDigits}`} className="btn btn-ghost">
-                <SmsIcon width={18} height={18} /> 문자 문의
-              </a>
-              <a href={`tel:${telDigits}`} className="btn btn-primary">
-                <PhoneIcon width={18} height={18} /> 전화 문의
-              </a>
-            </div>
-            <p className={page.formNote} style={{ marginTop: 12 }}>
-              이메일: <a href={`mailto:${brand.email}`} style={{ color: 'var(--green-700)' }}>{brand.email}</a>
+      <section className="rn-sec contact">
+        {status === 'sent' ? (
+          <div className="contact-done" role="status">
+            <h2>{isDraft ? '시안이라 실제로 접수되지는 않았습니다' : '상담 신청이 접수되었습니다'}</h2>
+            <p>
+              {isDraft
+                ? '실제 홈페이지에서는 이 자리에 접수 완료 안내가 나옵니다.'
+                : '남겨 주신 내용을 확인한 뒤 연락드리겠습니다.'}
             </p>
-          </aside>
-        </div>
-      </section>
+            <button type="button" className="rn-btn" onClick={() => setStatus('idle')}>
+              새로 작성하기
+            </button>
+          </div>
+        ) : (
+          <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit}>
+            <h2>상담 신청서</h2>
+            <input type="hidden" name="form-name" value="quote" />
+            <input type="hidden" name="product" value={product} />
+            <input type="hidden" name="spec" value={spec} />
+            <p hidden>
+              <label>
+                사람이 아니면 입력: <input name="bot-field" />
+              </label>
+            </p>
+            {product && (
+              <p className="note">
+                문의 상품: <strong>{product}</strong>
+              </p>
+            )}
+            <div className="f2">
+              <label>
+                성함
+                <input id="name" name="name" autoComplete="name" required />
+              </label>
+              <label>
+                연락처
+                <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required />
+              </label>
+            </div>
+            <fieldset>
+              <legend>어떤 도움이 필요하세요?</legend>
+              <div className="chips">
+                {serviceOptions.map((o, i) => (
+                  <label key={o}>
+                    <input type="radio" name="service" value={o} required={i === 0} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="f2">
+              <label>
+                심을 곳
+                <select id="place" name="place" defaultValue="">
+                  <option value="">선택해 주세요</option>
+                  {placeOptions.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                지역
+                <input id="region" name="region" placeholder="예: 계룡시 엄사면" />
+              </label>
+            </div>
+            <label>
+              문의 내용
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                placeholder="마당 크기, 원하는 나무, 희망하는 시기 등을 편하게 적어 주세요."
+              />
+            </label>
+            <label className="agree">
+              <input type="checkbox" id="agree" name="agree" value="동의" required />
+              <span>
+                상담을 위한 개인정보(성함, 연락처, 지역, 문의 내용) 수집과 이용에 동의합니다. 상담 외의
+                용도로 쓰지 않습니다.
+              </span>
+            </label>
+            {status === 'error' && (
+              <p className="f-err" role="alert">
+                보내지 못했습니다. 잠시 후 다시 눌러 주시거나 이메일로 문의해 주세요.
+              </p>
+            )}
+            <button type="submit" className="rn-btn" disabled={status === 'sending'}>
+              {status === 'sending' ? '보내는 중' : '상담 신청하기'}
+            </button>
+          </form>
+        )}
 
-      {/* 자주 묻는 질문 */}
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="faq-title">
-        <div className="container">
-          <span className="eyebrow">
-            <QuestionIcon width={18} height={18} /> 자주 묻는 질문
-          </span>
-          <h2 id="faq-title" className="section-title" style={{ marginBottom: 8 }}>
-            문의 전에 확인해 보세요
-          </h2>
-          <ul className={page.faqList}>
-            {faqs.map((f) => (
-              <li key={f.q}>
-                <details className={page.faqItem}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
+        <aside>
+          <h2>바로 연락하기</h2>
+          <ul className="reach">
+            <li>
+              <PhoneIcon />
+              {tel ? <a href={`tel:${tel}`}>{business.tel}</a> : <span>전화번호 준비 중</span>}
+            </li>
+            {tel && (
+              <li>
+                <SmsIcon />
+                <a href={`sms:${tel}`}>문자 보내기</a>
+              </li>
+            )}
+            <li>
+              <ChatIcon />
+              {hasKakao ? (
+                <a href={business.kakaoChannel} target="_blank" rel="noreferrer">
+                  카카오톡 상담
+                </a>
+              ) : (
+                <span>카카오톡 준비 중</span>
+              )}
+            </li>
+            <li>
+              <MailIcon />
+              <a href={`mailto:${brand.email}`}>{brand.email}</a>
+            </li>
+          </ul>
+          <h2>상담 순서</h2>
+          <ol className="steps">
+            {consultSteps.map((s) => (
+              <li key={s.title}>
+                <strong>{s.title}</strong>
+                <span>{s.desc}</span>
               </li>
             ))}
-          </ul>
+          </ol>
+        </aside>
+      </section>
+
+      <section className="rn-sec is-tint">
+        <div className="rn-head">
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div className="faq">
+          {faqs.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </>

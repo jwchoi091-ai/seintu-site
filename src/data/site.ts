@@ -5,9 +5,9 @@
  */
 
 export const brand = {
-  name: '수사해당가든',
-  nameEn: 'Suusa-Haedang Garden',
-  tagline: '수사해당화 전문 농장',
+  /** 이름은 프로젝트 맨 위 .env 파일의 VITE_BRAND_NAME 한 줄에서 바꾼다  */
+  name: import.meta.env.VITE_BRAND_NAME as string,
+  tagline: '충남 계룡 · 수사해당 꽃나무',
   // 한 줄 포지셔닝
   positioning:
     '언젠가 고향에 돌아가 살고 싶다던 엄마의 꿈을 이루기 위해, 엄마가 좋아하는 꽃나무 수사해당화를 고향 땅에 심어 가꾸는 농장입니다.',
@@ -17,64 +17,39 @@ export const brand = {
 
 /**
  * 사업자 정보 (푸터 법적 표시용)
- * ⚠️ 더미값 — 파트 0(통신판매업 신고)에서 실제 정보로 교체.
+ * 빈칸('')이면 화면에 '준비 중'으로 표시된다. 가짜 값을 넣지 말고, 확정되면 실제 값을 입력한다.
  */
 export const business = {
-  company: '수사해당가든',
-  owner: '대표자명',
-  bizNo: '000-00-00000', // 사업자등록번호
-  mailOrderNo: '제0000-지역-0000호', // 통신판매업 신고번호
-  address: '○○도 ○○시 ○○면 ○○리 000', // 농장/사업장 주소
-  tel: '010-0000-0000',
+  company: brand.name,
+  owner: '', // 대표자명
+  bizNo: '', // 사업자등록번호
+  mailOrderNo: '', // 통신판매업 신고번호
+  address: '충남 계룡시', // 상세 주소 확정 후 교체
+  tel: '', // 예: '010-1234-5678'
   smartStore: '#', // 네이버 스마트스토어 URL (개설 후 교체)
   kakaoChannel: '#', // 카카오톡 채널 URL (개설 후 교체)
   naverBlog: 'https://blog.naver.com/momsdream_treefarm', // 네이버 블로그 (주소 바뀌면 이 한 줄만 교체)
 } as const
 
-/** 상단 주메뉴 */
+/** 상단 주메뉴. 묘목 상품(/products)·앨범·일정·공지 화면은 남아 있고 메뉴에서만 뺐다. */
 export interface NavItem {
   label: string
   href: string
-  /** 카테고리바 드롭다운 등에 노출할 세부메뉴 */
   children?: { label: string; href: string }[]
 }
 
 export const mainNav: NavItem[] = [
-  {
-    label: '상품 보기',
-    href: '/products',
-    children: [
-      { label: '전체보기', href: '/products' },
-      { label: 'R10점 이상', href: '/products?cat=r10' },
-      { label: 'R8~R10', href: '/products?cat=r8' },
-      { label: 'R5~7', href: '/products?cat=r5' },
-      { label: 'R5점 미만', href: '/products?cat=r5under' },
-      { label: '외목대', href: '/products?cat=single' },
-      { label: '다간', href: '/products?cat=multi' },
-      { label: '원예자재', href: '/products?cat=supplies' },
-    ],
-  },
-  {
-    label: '앨범',
-    href: '/album',
-    children: [
-      { label: '농장', href: '/album' },
-      { label: '식재 현장', href: '/album' },
-      { label: '교육', href: '/album' },
-    ],
-  },
-  {
-    label: '블로그',
-    href: '/blog',
-    children: [
-      { label: '카탈로그', href: '/blog' },
-      { label: '농장블로그', href: '/blog' },
-    ],
-  },
-  { label: '농장 일정', href: '/schedule' },
-  { label: '문의하기', href: '/contact' },
-  { label: '공지사항', href: '/notice' },
+  { label: '홈', href: '/' },
+  { label: '회사소개', href: '/about' },
+  { label: '나무구매', href: '/shop' }, // smartStore 주소를 넣으면 스마트스토어로 바로 연결
+  { label: '식재사례', href: '/cases' },
+  { label: '블로그', href: '/blog' },
+  { label: '동영상', href: '/videos' },
+  { label: '시공 및 식재 상담', href: '/contact' },
 ]
+
+/** 스마트스토어 주소. 아직 없으면 빈 값 */
+export const storeUrl = (business.smartStore as string) === '#' ? '' : business.smartStore
 
 /** 상품 카테고리 (R = 근원 규격 등급) */
 export interface ProductCategory {
@@ -481,15 +456,15 @@ export const faqs: Faq[] = [
   },
   {
     q: '심는 것(식재 시공)도 해주시나요?',
-    a: '대형목은 굴취·운반·식재까지 협의해 진행할 수 있습니다. 현장 조건에 따라 비용이 달라지므로 견적 문의에서 "식재 시공 필요"를 선택해 상담해 주세요.',
+    a: '대형목은 굴취·운반·식재까지 협의해 진행할 수 있습니다. 현장 조건에 따라 비용이 달라지므로 상담 신청에서 "나무 심기(식재)"를 선택해 상담해 주세요.',
   },
   {
     q: '농장에 방문해서 직접 보고 살 수 있나요?',
-    a: '사전 예약 후 농장 방문이 가능합니다. 수사해당화가 만개하는 시기의 개방일은 [농장 일정]에서 확인하실 수 있습니다.',
+    a: '방문 전에 상담 신청을 남겨 주시면 가능한 날짜를 안내해 드립니다.',
   },
   {
     q: '결제는 어디서 하나요?',
-    a: '소형·정찰가 상품은 네이버 스마트스토어에서 결제하시고, 대형목·대량 분양은 견적 상담 후 협의해 진행합니다.',
+    a: '택배로 보내는 묘목은 네이버 스마트스토어에서 결제하실 수 있도록 준비하고 있습니다. 큰 나무와 식재는 상담 후 협의해 진행합니다.',
   },
   {
     q: '교환·반품이 되나요?',
@@ -497,7 +472,7 @@ export const faqs: Faq[] = [
   },
   {
     q: '심은 뒤 관리가 어렵지 않나요?',
-    a: '식재 방법과 물 주기·지주대 설치 등 기본 관리법을 함께 안내해 드립니다. 농장 식재 교육도 정기적으로 열고 있으니 [농장 일정]을 참고해 주세요.',
+    a: '식재 방법과 물 주기·지주대 설치 등 기본 관리법을 함께 안내해 드립니다. 교육이나 관리 상담이 필요하시면 문의 내용에 적어 주세요.',
   },
 ]
 
@@ -506,4 +481,105 @@ export const notices: string[] = [
   '봄 식재 시즌 수사해당화 묘목 예약 분양 안내',
   'R규격별 재고 현황이 업데이트되었습니다',
   '농장 식재 교육 일정은 [농장 일정]에서 확인하세요',
+]
+
+/* =========================================================
+   2026-12 개편 화면 데이터 (홈 · 회사소개 · 식재사례 · 동영상)
+   사진은 public/images 폴더의 임시 무료 사진. 출처는 photoCredits.json
+   ========================================================= */
+
+/** public/images 안의 사진 주소 */
+export const img = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`
+
+export const heroSlides = [
+  { image: 'hero-blossom', title: '꽃나무를 직접 키우는 농장', desc: '충남 계룡에서 수사해당을 중심으로 꽃나무를 키웁니다.' },
+  { image: 'hero-house', title: '마당에 봄을 심어 드립니다', desc: '심을 자리에 맞는 나무를 고르고, 식재까지 상담해 드립니다.' },
+  { image: 'hero-garden', title: '심은 뒤가 더 중요합니다', desc: '물주기부터 가지 정리까지, 관리 방법을 함께 안내합니다.' },
+]
+
+export interface Service {
+  title: string
+  desc: string
+  image: string
+  group: '나무' | '교육' | '조경'
+  /** 아직 시작하지 않은 사업. 화면에 '준비 중'으로 표시 */
+  preparing?: boolean
+}
+
+export const services: Service[] = [
+  { title: '묘목 생산·유통', group: '나무', image: 'svc-sapling', desc: '수사해당을 비롯한 꽃나무 묘목을 농장에서 직접 키웁니다.' },
+  { title: '성목 유통', group: '나무', image: 'svc-tree', desc: '마당과 정원에 바로 심을 수 있는 큰 나무를 안내합니다.' },
+  { title: '수목 관리 교육·컨설팅', group: '교육', image: 'svc-edu', desc: '심는 법, 물주기, 가지치기처럼 꼭 필요한 관리법을 알려 드립니다.' },
+  { title: '수목 식재', group: '조경', image: 'svc-planting', desc: '햇빛과 흙, 자리의 크기를 살펴 알맞은 나무를 심습니다.' },
+  { title: '정기 관리', group: '조경', image: 'svc-care', desc: '계절에 맞춰 나무 상태를 살피고 가지와 거름을 관리합니다.' },
+  { title: '조경 설계', group: '조경', image: 'svc-design', preparing: true, desc: '꽃나무가 돋보이는 마당의 배치를 계획합니다.' },
+  { title: '조경 시공', group: '조경', image: 'svc-build', preparing: true, desc: '설계부터 공사까지 한 곳에서 맡을 수 있도록 준비하고 있습니다.' },
+]
+
+export const caseKinds = ['단독주택', '전원주택', '상가·공공'] as const
+
+export interface PlantingCase {
+  id: string
+  title: string
+  kind: (typeof caseKinds)[number]
+  image: string
+  /** 심은 나무 · 지역 · 시기. 비워 두면 '작성 예정'으로 표시 */
+  trees?: string
+  region?: string
+  date?: string
+  story?: string
+  /** 상세 화면에 더 보여 줄 사진 */
+  photos?: string[]
+  /** 실제 사례가 아닌 예시. 실제 사진으로 바꾸면 이 줄을 지운다 */
+  sample?: boolean
+}
+
+export const cases: PlantingCase[] = [
+  { id: 'front-yard', title: '집 앞마당의 큰 꽃나무', kind: '단독주택', image: 'case-1', sample: true },
+  { id: 'hanok-wall', title: '한옥 담장 너머 꽃나무', kind: '단독주택', image: 'case-2', sample: true },
+  { id: 'gate-arch', title: '대문 앞에 드리운 꽃그늘', kind: '단독주택', image: 'case-3', sample: true },
+  { id: 'lawn-border', title: '잔디 마당과 꽃 화단', kind: '전원주택', image: 'case-4', sample: true },
+  { id: 'stone-steps', title: '돌계단을 따라 만든 정원', kind: '전원주택', image: 'case-5', sample: true },
+  { id: 'long-border', title: '산책로 옆 긴 화단', kind: '상가·공공', image: 'case-6', sample: true },
+  { id: 'path-trees', title: '보행로를 따라 심은 나무', kind: '상가·공공', image: 'case-7', sample: true },
+  { id: 'small-deck', title: '데크를 놓은 작은 마당', kind: '단독주택', image: 'case-8', sample: true },
+  { id: 'wall-flowers', title: '담장을 따라 심은 꽃나무', kind: '전원주택', image: 'case-9', sample: true },
+]
+
+export interface Post {
+  tag: string
+  title: string
+  excerpt: string
+  image: string
+  /** 네이버 블로그 글 주소. 비워 두면 블로그 첫 화면으로 연결 */
+  link?: string
+  sample?: boolean
+}
+
+export const posts: Post[] = [
+  { tag: '심는 법', title: '새순이 돋기 전에 심는 이유', excerpt: '봄 식재는 언제가 좋은지, 심기 전에 무엇을 준비하는지 정리합니다.', image: 'post-1', sample: true },
+  { tag: '나무 이야기', title: '수사해당은 어떤 나무인가요?', excerpt: '늘어진 꽃자루에 분홍 꽃이 피는 수사해당의 특징을 소개합니다.', image: 'post-2', sample: true },
+  { tag: '관리', title: '꽃이 진 뒤 가지치기', excerpt: '다음 해 꽃을 위해 언제, 어디를 자르면 좋은지 알아봅니다.', image: 'post-3', sample: true },
+  { tag: '농장 소식', title: '농장의 봄 준비', excerpt: '봄 출하를 앞둔 농장의 하루를 사진으로 전합니다.', image: 'post-4', sample: true },
+]
+
+export interface Video {
+  title: string
+  desc: string
+  image: string
+  /** 유튜브 영상 주소의 v= 뒤 글자. 넣으면 화면에서 바로 재생된다 */
+  youtubeId?: string
+}
+
+export const videos: Video[] = [
+  { title: '꽃 피는 계절의 농장', desc: '분홍 꽃이 핀 농장 풍경', image: 'video-1' },
+  { title: '묘목이 자라는 과정', desc: '농장에서 묘목을 키우는 모습', image: 'video-2' },
+  { title: '나무 심는 날', desc: '식재 현장의 처음부터 끝까지', image: 'video-3' },
+]
+
+export const consultSteps = [
+  { title: '상담 신청', desc: '연락처와 원하시는 내용을 남겨 주세요.' },
+  { title: '자리 확인', desc: '사진이나 방문으로 햇빛과 흙, 진입로를 살핍니다.' },
+  { title: '나무와 견적 안내', desc: '알맞은 나무와 크기, 비용을 알려 드립니다.' },
+  { title: '식재와 관리', desc: '날짜를 정해 심고, 심은 뒤 관리법을 안내합니다.' },
 ]

@@ -3,10 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "수사해당가든 — 수사해당화 전문 농장 공식 홈페이지",
+  "description": "계룡 꽃나무 농장(구 수사해당가든) 공식 홈페이지",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:draft": "tsc -b && vite build --mode draft --outDir dist-draft --base ./",
     "preview": "vite preview"
   },
   "dependencies": {

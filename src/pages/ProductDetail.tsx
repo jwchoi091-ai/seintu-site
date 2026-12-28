@@ -175,9 +175,11 @@ export default function ProductDetail() {
                 </a>
               )}
               {isQuote ? (
-                <a href={`tel:${telDigits}`} className="btn btn-ghost">
-                  전화 문의
-                </a>
+                telDigits && (
+                  <a href={`tel:${telDigits}`} className="btn btn-ghost">
+                    전화 문의
+                  </a>
+                )
               ) : (
                 <Link to={quoteHref} className="btn btn-ghost">
                   견적·문의하기

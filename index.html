@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="수사해당가든 — 수사해당화 전문 농장. R규격별 묘목 분양, 식재·농사 정보, 농장 교육까지. 보유 나무 20,000주, 식재 이력 15,000주."
+      content="%VITE_BRAND_NAME% — 충남 계룡에서 수사해당을 중심으로 꽃나무를 키우고, 식재와 관리를 상담해 드립니다."
     />
-    <meta name="theme-color" content="#2f8f4e" />
+    <meta name="theme-color" content="#1d4a39" />
     <meta name="app-version" content="1.0.0" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="수사해당가든 | 수사해당화 전문 농장" />
+    <meta property="og:title" content="%VITE_BRAND_NAME% | 충남 계룡 수사해당 꽃나무" />
     <meta
       property="og:description"
-      content="엄마의 꿈에서 시작된 수사해당화 전문 농장. 규격별 묘목 분양과 식재·교육 정보를 제공합니다."
+      content="충남 계룡에서 수사해당을 중심으로 꽃나무를 키우고, 식재와 관리를 상담해 드립니다."
     />
     <meta property="og:locale" content="ko_KR" />
 
@@ -26,30 +26,27 @@
       rel="stylesheet"
       as="style"
       crossorigin
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"
     />
 
-    <title>수사해당가든 | 수사해당화 전문 농장</title>
+    <title>%VITE_BRAND_NAME% | 충남 계룡 수사해당 꽃나무</title>
 
     <!-- 구조화 데이터: 네이버·구글 검색 결과에 농장 정보 강조 표시 -->
-    <!-- ⚠️ 파트0 완료 후 address·telephone·url을 실제값으로 교체 -->
+    <!-- ⚠️ 파트0 완료 후 상세 주소·telephone·url을 실제값으로 교체 -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "수사해당가든",
+      "name": "%VITE_BRAND_NAME%",
       "alternateName": "수사해당화 전문 농장",
-      "description": "엄마의 꿈에서 시작된 수사해당화 전문 농장. R규격별 묘목 분양, 식재 교육, 농장 체험.",
+      "description": "충남 계룡에서 수사해당을 중심으로 꽃나무를 키우는 농장.",
       "url": "https://sweet-lamington-f73d5c.netlify.app",
-      "telephone": "010-0000-0000",
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "KR",
-        "addressLocality": "○○시",
-        "addressRegion": "○○도"
+        "addressLocality": "계룡시",
+        "addressRegion": "충청남도"
       },
-      "openingHours": "Mo-Sa 09:00-18:00",
-      "priceRange": "₩₩",
       "sameAs": [
         "https://blog.naver.com/momsdream_treefarm"
       ]
@@ -70,6 +67,9 @@
       <input type="text" name="product" />
       <input type="text" name="region" />
       <input type="text" name="planting" />
+      <input type="text" name="service" />
+      <input type="text" name="place" />
+      <input type="text" name="agree" />
       <textarea name="message"></textarea>
       <input type="text" name="bot-field" />
     </form>

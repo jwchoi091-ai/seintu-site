@@ -129,6 +129,18 @@ export const SproutIcon = (p: IconProps) => (
   </svg>
 )
 
+export const PlayIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+  </svg>
+)
+
+export const PauseIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M9 6v12M15 6v12" strokeWidth={2.6} />
+  </svg>
+)
+
 /**
  * 수사해당화 블라썸 — 브랜드 시그니처 마크
  * 5장 꽃잎 + 꽃술. fill 기반(컬러 토큰 사용).
