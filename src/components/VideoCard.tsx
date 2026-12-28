@@ -29,7 +29,7 @@ export default function VideoCard({ video }: { video: Video }) {
         )}
       </div>
       <h3>{video.title}</h3>
-      <p>{video.desc}</p>
+      {video.desc && <p>{video.desc}</p>}
     </article>
   )
 }

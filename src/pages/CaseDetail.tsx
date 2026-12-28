@@ -4,6 +4,8 @@ import PageBanner from '../components/PageBanner'
 import { cases, img } from '../data/site'
 import NotFound from './NotFound'
 
+const stages = ['심기 전', '심는 중', '완성']
+
 export default function CaseDetail() {
   const { id } = useParams()
   const item = cases.find((c) => c.id === id)
@@ -42,13 +44,21 @@ export default function CaseDetail() {
             </Link>
           </div>
         </div>
-        {item.photos && (
-          <div className="grid3 cd-photos">
-            {item.photos.map((p) => (
-              <img key={p} src={img(p)} alt="" loading="lazy" />
-            ))}
-          </div>
-        )}
+      </section>
+      <section className="rn-sec cd-stages">
+        <h2>이렇게 바뀌었습니다</h2>
+        <div className="grid3">
+          {stages.map((s, i) => (
+            <figure key={s}>
+              {item.photos?.[i] ? (
+                <img src={img(item.photos[i])} alt={s} loading="lazy" />
+              ) : (
+                <div className="cd-empty">사진 준비 중</div>
+              )}
+              <figcaption>{s}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <section className="rn-sec is-tint">
         <div className="rn-head">

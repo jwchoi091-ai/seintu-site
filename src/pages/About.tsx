@@ -1,6 +1,19 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
 import { brand, business, img, services } from '../data/site'
+import { serviceHref } from '../data/links'
+
+const promises = [
+  { title: '있는 그대로 보여 드립니다', desc: '나무의 굵기와 키, 가지 모양을 실제 상태 그대로 안내합니다.', image: 'post-1' },
+  { title: '자리에 맞는 나무를 권합니다', desc: '큰 나무보다 그 자리에서 잘 자랄 나무를 먼저 생각합니다.', image: 'case-3' },
+  { title: '심은 뒤까지 안내합니다', desc: '물주기와 가지치기처럼 꼭 필요한 관리법을 함께 알려 드립니다.', image: 'case-4' },
+]
+
+/** 주소를 바꾸지 않고 같은 화면 안에서만 이동 */
+const jump = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  e.preventDefault()
+  document.getElementById(e.currentTarget.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+}
 
 /** 회사소개 — 농장 이야기 · 하는 일 · 위치 */
 export default function About() {
@@ -8,7 +21,13 @@ export default function About() {
     <>
       <PageBanner title="회사소개" lead="꽃나무를 직접 키우는 충남 계룡의 농장입니다." image="hero-garden" />
 
-      <section className="rn-sec story">
+      <nav className="subnav" aria-label="회사소개">
+        <a href="#story" onClick={jump}>농장 이야기</a>
+        <a href="#services" onClick={jump}>하는 일</a>
+        <a href="#visit" onClick={jump}>오시는 길</a>
+      </nav>
+
+      <section className="rn-sec story" id="story">
         <img src={img('about-farm')} alt="분홍 꽃이 핀 꽃사과 나뭇가지" />
         <div>
           <h2>엄마의 꿈에서 시작했습니다</h2>
@@ -30,7 +49,7 @@ export default function About() {
         </div>
         <div className="svc">
           {services.map((s) => (
-            <article key={s.title}>
+            <Link key={s.title} to={serviceHref(s.title)} className="svc-item">
               <img src={img(s.image)} alt="" loading="lazy" />
               <div>
                 <h3>
@@ -38,8 +57,9 @@ export default function About() {
                   {s.preparing && <em>준비 중</em>}
                 </h3>
                 <p>{s.desc}</p>
+                <span>자세히 보기</span>
               </div>
-            </article>
+            </Link>
           ))}
           <Link to="/contact" className="svc-cta">
             <strong>우리 집 마당에는 어떤 나무가 좋을까요?</strong>
@@ -48,7 +68,22 @@ export default function About() {
         </div>
       </section>
 
-      <section className="rn-sec visit">
+      <section className="rn-sec">
+        <div className="rn-head">
+          <h2>나무를 대하는 마음</h2>
+        </div>
+        <div className="promise">
+          {promises.map((p) => (
+            <div key={p.title}>
+              <img src={img(p.image)} alt="" loading="lazy" />
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rn-sec is-tint visit" id="visit">
         <div>
           <h2>오시는 길</h2>
           <p>

@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
-import { img, storeUrl } from '../data/site'
+import { guideSeedlingIllos } from '../components/illustrations'
+import { treeCompare } from '../data/detail'
+import { postHref } from '../data/links'
+import { faqs, img, plantingGuideSeedling, storeUrl } from '../data/site'
+
+const buyFaqs = faqs.filter((f) => /배송|결제|교환/.test(f.q))
 
 /**
  * 나무구매. 스마트스토어 주소(site.ts의 smartStore)를 넣기 전까지 보이는 안내 화면.
@@ -39,6 +44,66 @@ export default function Shop() {
               </Link>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section className="rn-sec is-tint">
+        <div className="rn-head">
+          <h2>묘목과 큰 나무, 무엇이 좋을까요?</h2>
+        </div>
+        <table className="cmp">
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">묘목</th>
+              <th scope="col">큰 나무</th>
+            </tr>
+          </thead>
+          <tbody>
+            {treeCompare.map((r) => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td>{r.sapling}</td>
+                <td>{r.mature}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="rn-sec">
+        <div className="rn-head">
+          <h2>묘목을 받으셨다면</h2>
+          <p>뿌리가 마르지 않게 되도록 빨리 심어 주세요.</p>
+        </div>
+        <ol className="guide">
+          {plantingGuideSeedling.map((g, i) => {
+            const Illo = guideSeedlingIllos[i]
+            return (
+              <li key={g.step}>
+                <Illo />
+                <strong>{g.title}</strong>
+                <span>{g.desc}</span>
+              </li>
+            )
+          })}
+        </ol>
+        <Link to={postHref('새순이 돋기 전에 심는 이유')} className="rn-more">
+          언제 심으면 좋을까요?
+        </Link>
+      </section>
+
+      <section className="rn-sec is-tint">
+        <div className="rn-head">
+          <h2>구매 전에 자주 묻는 질문</h2>
+        </div>
+        <div className="faq">
+          {buyFaqs.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </>

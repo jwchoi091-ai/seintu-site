@@ -9,6 +9,8 @@ const About = lazy(() => import('./pages/About'))
 const Cases = lazy(() => import('./pages/Cases'))
 const CaseDetail = lazy(() => import('./pages/CaseDetail'))
 const Shop = lazy(() => import('./pages/Shop'))
+const ServicePage = lazy(() => import('./pages/ServicePage'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Videos = lazy(() => import('./pages/Videos'))
 const Credits = lazy(() => import('./pages/Credits'))
 const Album = lazy(() => import('./pages/Album'))
@@ -38,6 +40,8 @@ export default function App() {
             <Route path="/credits" element={<Credits />} />
             <Route path="/album" element={<Album />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/services/:id" element={<ServicePage />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/notice" element={<Notice />} />

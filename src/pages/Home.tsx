@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import HeroSlider from '../components/HeroSlider'
 import VideoCard from '../components/VideoCard'
 import { ArrowRight, Blossom } from '../components/icons'
-import { brand, business, cases, consultSteps, img, posts, services, videos } from '../data/site'
+import { brand, cases, consultSteps, img, posts, services, videos } from '../data/site'
+import { postHref, serviceHref } from '../data/links'
 
 const tiles = ['묘목 생산·유통', '수목 식재', '정기 관리', '수목 관리 교육·컨설팅']
   .map((t) => services.find((s) => s.title === t)!)
@@ -20,7 +21,7 @@ export default function Home() {
 
       <section className="tiles" aria-label="하는 일">
         {tiles.map((s) => (
-          <Link key={s.title} to={s.group === '나무' ? '/shop' : '/about#services'}>
+          <Link key={s.title} to={serviceHref(s.title)}>
             <img src={img(s.image)} alt="" />
             <strong>{s.title}</strong>
           </Link>
@@ -97,15 +98,12 @@ export default function Home() {
         </div>
         <div className="grid4">
           {posts.map((p) => (
-            <a key={p.title} className="post" href={p.link || business.naverBlog} target="_blank" rel="noreferrer">
+            <Link key={p.title} className="post" to={postHref(p.title)}>
               <img src={img(p.image)} alt="" loading="lazy" />
-              <em>
-                {p.tag}
-                {p.sample && ' · 예시 글'}
-              </em>
+              <em>{p.tag}</em>
               <strong>{p.title}</strong>
               <span>{p.excerpt}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

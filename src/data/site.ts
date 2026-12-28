@@ -528,7 +528,7 @@ export interface PlantingCase {
   region?: string
   date?: string
   story?: string
-  /** 상세 화면에 더 보여 줄 사진 */
+  /** 심기 전 · 심는 중 · 완성 사진 이름을 순서대로 */
   photos?: string[]
   /** 실제 사례가 아닌 예시. 실제 사진으로 바꾸면 이 줄을 지운다 */
   sample?: boolean
@@ -551,16 +551,14 @@ export interface Post {
   title: string
   excerpt: string
   image: string
-  /** 네이버 블로그 글 주소. 비워 두면 블로그 첫 화면으로 연결 */
-  link?: string
-  sample?: boolean
 }
 
+/** 글의 본문은 detail.ts의 articles에 있다 (제목이 같아야 연결된다) */
 export const posts: Post[] = [
-  { tag: '심는 법', title: '새순이 돋기 전에 심는 이유', excerpt: '봄 식재는 언제가 좋은지, 심기 전에 무엇을 준비하는지 정리합니다.', image: 'post-1', sample: true },
-  { tag: '나무 이야기', title: '수사해당은 어떤 나무인가요?', excerpt: '늘어진 꽃자루에 분홍 꽃이 피는 수사해당의 특징을 소개합니다.', image: 'post-2', sample: true },
-  { tag: '관리', title: '꽃이 진 뒤 가지치기', excerpt: '다음 해 꽃을 위해 언제, 어디를 자르면 좋은지 알아봅니다.', image: 'post-3', sample: true },
-  { tag: '농장 소식', title: '농장의 봄 준비', excerpt: '봄 출하를 앞둔 농장의 하루를 사진으로 전합니다.', image: 'post-4', sample: true },
+  { tag: '심는 법', title: '새순이 돋기 전에 심는 이유', excerpt: '봄 식재는 언제가 좋은지, 심기 전에 무엇을 준비하는지 정리합니다.', image: 'post-1' },
+  { tag: '나무 이야기', title: '수사해당은 어떤 나무인가요?', excerpt: '늘어진 꽃자루에 분홍 꽃이 피는 수사해당의 특징을 소개합니다.', image: 'post-2' },
+  { tag: '관리', title: '꽃이 진 뒤 가지치기', excerpt: '다음 해 꽃을 위해 언제, 어디를 자르면 좋은지 알아봅니다.', image: 'post-3' },
+  { tag: '농장 소식', title: '농장의 봄 준비', excerpt: '봄 출하를 앞둔 농장의 하루를 사진으로 전합니다.', image: 'post-4' },
 ]
 
 export interface Video {
@@ -570,6 +568,14 @@ export interface Video {
   /** 유튜브 영상 주소의 v= 뒤 글자. 넣으면 화면에서 바로 재생된다 */
   youtubeId?: string
 }
+
+/** 세로로 찍은 짧은 영상 (유튜브 쇼츠) */
+export const shorts: Video[] = [
+  { title: '묘목 포장하는 날', desc: '', image: 'svc-sapling' },
+  { title: '수사해당 꽃 가까이 보기', desc: '', image: 'post-2' },
+  { title: '가지치기 한 가지만 기억하세요', desc: '', image: 'post-1' },
+  { title: '심은 나무에 첫 물 주기', desc: '', image: 'svc-planting' },
+]
 
 export const videos: Video[] = [
   { title: '꽃 피는 계절의 농장', desc: '분홍 꽃이 핀 농장 풍경', image: 'video-1' },
