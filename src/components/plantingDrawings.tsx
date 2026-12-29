@@ -35,13 +35,14 @@ const Trim = () => (
   </Scene>
 )
 
-/** 구덩이에 곧게 세워 흙을 채운 묘목 */
+/** 접목 부위(황토색 띠)가 땅 바로 위로 보이게 심은 묘목 */
 const Plant = () => (
   <Scene>
     <path d="M0 104h240v56H0z" fill={soil} stroke="none" />
     <path d="M0 104h240" />
     <path d="M120 16v94M120 46l20-17M120 64 98 45M120 78l16-12" />
     <path d="M120 110c-6 10-20 12-28 24M120 110v32M120 110c6 10 20 12 28 24" />
+    <path d="M112 90h16M112 97h16" stroke="var(--rn-accent)" strokeWidth="4" />
     <path d="M62 60v28M54 80l8 9 8-9M178 60v28M170 80l8 9 8-9" stroke="var(--rn-accent)" />
   </Scene>
 )

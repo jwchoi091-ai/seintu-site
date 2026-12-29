@@ -573,10 +573,10 @@ export function IlloSeedTapeRoot() {
   )
 }
 
-/** 3. 접목부위까지 심기 */
+/** 3. 접목부위가 보이게 심기 */
 export function IlloSeedGraft() {
   return (
-    <svg {...svgProps('0 0 400 300', '접목부위까지 심기')}>
+    <svg {...svgProps('0 0 400 300', '접목부위가 보이게 심기')}>
       <rect width="400" height="300" fill={C.bgGreen} />
       <rect y="204" width="400" height="96" fill={C.soil} />
       <rect y="204" width="400" height="14" fill={C.grass} />
@@ -599,7 +599,7 @@ export function IlloSeedGraft() {
       <text x="96" y="186" textAnchor="middle" fontSize="13" fontWeight="700" fill={C.ink}>
         접목부위
       </text>
-      <Caption text="접목부위까지 심기" w={186} />
+      <Caption text="접목부위가 보이게 심기" w={220} />
     </svg>
   )
 }
