@@ -30,6 +30,7 @@ main img { width: 100%; object-fit: cover; }
 .hd-nav { display: flex; flex: 1; max-width: 940px; justify-content: space-between; }
 .hd-nav a { padding: 14px 8px; font-weight: 600; font-size: 1.06rem; white-space: nowrap; }
 .hd-nav a:hover, .hd-nav a.active { color: var(--rn-accent); }
+.hd-drawer { display: contents; } .hd-dim, .hd-close { display: none; }
 .hd-toggle { display: none; align-items: center; gap: 6px; min-height: 48px; padding: 0 6px; font-weight: 700; }
 
 /* 홈: 큰 사진 */
@@ -271,8 +272,15 @@ main img { width: 100%; object-fit: cover; }
   .hd-in { flex-flow: row wrap; justify-content: space-between; min-height: 68px; padding-block: 0; gap: 0; }
   .hd-logo strong { font-size: 1.32rem; }
   .hd-toggle { display: flex; }
-  .hd-nav { display: none; } .hd-nav.is-open { display: grid; padding-bottom: 14px; }
-  .hd-nav a { padding: 14px 4px; border-top: 1px solid var(--rn-line); font-size: 1.12rem; }
+  /* 오른쪽에서 밀려 나오는 메뉴 */
+  html:has(.hd.is-open) { overflow: hidden; }
+  .hd.is-open { z-index: 50; }
+  .hd-drawer { display: block; position: fixed; inset: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .3s; }
+  .hd-dim { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / .6); opacity: 0; transition: opacity .3s; }
+  .hd-close { display: grid; place-items: center; position: absolute; top: 8px; right: min(80%, 340px); width: 52px; height: 52px; color: #fff; opacity: 0; transition: opacity .3s; } .hd-close svg { width: 30px; height: 30px; }
+  .hd-nav { display: block; position: absolute; inset: 0 0 0 auto; width: min(80%, 340px); overflow-y: auto; overscroll-behavior: contain; background: #fff; transform: translateX(100%); transition: transform .3s ease-out; }
+  .hd-nav a { display: block; padding: 19px 22px; border-bottom: 1px solid var(--rn-line); font-size: 1.12rem; font-weight: 700; }
+  .hd.is-open .hd-drawer { visibility: visible; transition-delay: 0s; } .hd.is-open :is(.hd-dim, .hd-close) { opacity: 1; } .hd.is-open .hd-nav { transform: none; }
   .hs { height: 74svh; min-height: 420px; } .hs-copy { inset: 0 26px 60px; } .hs-arrow { top: auto; bottom: 76px; } .hs-arrow svg { width: 36px; height: 36px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -64px; } .tiles a { height: 128px; } .tiles a:nth-child(even) { transform: none; }
   .intro { padding-top: 76px; }   .panels, .grid3, .grid4, .flow, .guide, .sv-top, .promise, .v-main, .story, .svc, .shop, .cd, .contact, .f2, .credits, .consult ol { grid-template-columns: minmax(0, 1fr); }
