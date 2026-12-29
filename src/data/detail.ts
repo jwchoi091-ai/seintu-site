@@ -15,10 +15,10 @@ export const serviceDetails: ServiceDetail[] = [
   {
     id: 'sapling',
     title: '묘목 생산·유통',
-    intro: '농장에서 직접 키운 어린 꽃나무입니다. 값이 부담스럽지 않고, 심어서 키우는 즐거움이 있습니다.',
+    intro: '접목해서 키운 1년생 수사해당화 묘목입니다. 값이 부담스럽지 않고, 심어서 키우는 즐거움이 있습니다.',
     fit: ['꽃나무를 처음 키워 보시는 분', '여러 그루를 한꺼번에 심고 싶은 분', '택배로 받아 직접 심으실 분'],
     steps: [
-      { title: '크기 고르기', desc: '심을 자리와 키울 기간을 생각해 묘목 크기를 정합니다.' },
+      { title: '수량 정하기', desc: '접목 1년생 묘목이며, 5주부터 구매하실 수 있습니다.' },
       { title: '주문', desc: '스마트스토어에서 주문하실 수 있도록 준비하고 있습니다.' },
       { title: '포장과 발송', desc: '뿌리가 마르지 않게 포장해 보내 드립니다.' },
       { title: '받아서 심기', desc: '받으신 뒤 되도록 빨리 심고 물을 흠뻑 줍니다.' },
@@ -105,10 +105,24 @@ export const serviceDetails: ServiceDetail[] = [
   },
 ]
 
+/** 수목구매: 택배로 파는 묘목. 값이 바뀌면 여기만 고친다 */
+export const saplingOffer = {
+  name: '수사해당화 묘목',
+  facts: [
+    ['종류', '접목 1년생'],
+    ['가격', '1주 10,000원'],
+    ['구매 수량', '5주 이상'],
+    ['배송비', '10,000원'],
+  ],
+  example: '5주를 주문하시면 배송비를 더해 60,000원입니다.',
+  exchange: '도착 후 3일 이내에 나무 상태를 사진으로 보내 주시면 상담 후 교환해 드립니다.',
+}
+
 /** 수목구매: 묘목과 큰 나무 비교 */
 export const treeCompare: { label: string; sapling: string; mature: string }[] = [
   { label: '이런 분께', sapling: '직접 심고 키우는 즐거움을 원하는 분', mature: '심자마자 나무다운 모습을 보고 싶은 분' },
-  { label: '받는 방법', sapling: '택배', mature: '화물차 운반 후 식재' },
+  { label: '가격', sapling: '1주 10,000원, 5주 이상', mature: '크기에 따라 견적' },
+  { label: '받는 방법', sapling: '택배 (배송비 10,000원)', mature: '화물차 운반 후 식재' },
   { label: '심는 방법', sapling: '안내를 보고 직접 심기', mature: '상담 후 식재 의뢰 가능' },
   { label: '구매 방법', sapling: '스마트스토어 (준비 중)', mature: '상담과 견적' },
 ]

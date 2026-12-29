@@ -89,6 +89,7 @@ export default function ProductDetail() {
           <span>{product.name}</span>
         </nav>
 
+        <p className="note">준비 중인 화면입니다. 가격과 재고는 확정 전이니 상담으로 확인해 주세요.</p>
         <div className={styles.top}>
           {/* 이미지 */}
           <div className={styles.gallery}>

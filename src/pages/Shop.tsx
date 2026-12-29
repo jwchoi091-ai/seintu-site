@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
 import { plantingDrawings } from '../components/plantingDrawings'
-import { treeCompare } from '../data/detail'
+import { saplingOffer, treeCompare } from '../data/detail'
 import { postHref } from '../data/links'
 import { faqs, img, plantingGuideSeedling, storeUrl } from '../data/site'
 
@@ -20,11 +20,20 @@ export default function Shop() {
           <article>
             <img src={img('svc-sapling')} alt="" />
             <div>
-              <h2>택배로 받는 묘목</h2>
+              <h2>{saplingOffer.name}</h2>
               <p>
-                집에서 직접 심을 수 있는 크기의 묘목입니다. 네이버 스마트스토어에서{' '}
+                택배로 받아 직접 심는 묘목입니다. 네이버 스마트스토어에서{' '}
                 {storeUrl ? '주문과 결제를 하실 수 있습니다.' : '주문하실 수 있도록 준비하고 있습니다.'}
               </p>
+              <dl>
+                {saplingOffer.facts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>{saplingOffer.example}</p>
               {storeUrl ? (
                 <a href={storeUrl} className="rn-btn" target="_blank" rel="noreferrer">
                   스마트스토어에서 구매하기
@@ -75,6 +84,7 @@ export default function Shop() {
         <div className="rn-head">
           <h2>묘목을 받으셨다면</h2>
           <p>뿌리가 마르지 않게 되도록 빨리 심어 주세요.</p>
+          <p>{saplingOffer.exchange}</p>
         </div>
         <ol className="guide">
           {plantingGuideSeedling.map((g, i) => {

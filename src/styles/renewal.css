@@ -205,6 +205,7 @@ main img { width: 100%; object-fit: cover; }
 .shop img { aspect-ratio: 16 / 10; }
 .shop article > div { padding: clamp(24px, 3vw, 38px); display: grid; align-content: start; justify-items: start; gap: 14px; }
 .shop h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); } .shop p { color: var(--rn-sub); }
+.shop dl { width: 100%; border-top: 2px solid var(--rn-pine); } .shop dl div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rn-line); } .shop dt { flex: 0 0 104px; font-weight: 700; } .shop dd { margin: 0; }
 .shop .soon { display: inline-flex; align-items: center; min-height: 54px; padding: 0 22px; background: var(--rn-tint); color: var(--rn-ink); font-weight: 700; }
 
 /* 상담 신청 */

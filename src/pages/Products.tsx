@@ -57,6 +57,7 @@ export default function Products() {
             ))}
           </div>
 
+          <p className="note">준비 중인 화면입니다. 가격과 재고는 확정 전이니 상담으로 확인해 주세요.</p>
           <p className={styles.count}>
             <strong>{active.label}</strong> · 총 {list.length}개 상품
           </p>
