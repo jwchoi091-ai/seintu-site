@@ -5,7 +5,7 @@ import { ChatIcon, MailIcon, PhoneIcon, SmsIcon } from '../components/icons'
 import { brand, business, consultSteps, faqs } from '../data/site'
 
 const isDraft = import.meta.env.MODE === 'draft'
-const serviceOptions = ['나무 구매', '나무 심기(식재)', '정기 관리', '교육·컨설팅', '조경 설계·시공 문의', '아직 잘 모르겠어요']
+const serviceOptions = ['수목 구매', '나무 심기(식재)', '정기 관리', '교육·컨설팅', '조경 설계·시공 문의', '아직 잘 모르겠어요']
 const placeOptions = ['단독주택·전원주택', '텃밭·농지', '상가·카페', '공공기관·단체', '기타']
 
 /**

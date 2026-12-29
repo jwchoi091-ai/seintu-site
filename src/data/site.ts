@@ -41,7 +41,7 @@ export interface NavItem {
 export const mainNav: NavItem[] = [
   { label: '홈', href: '/' },
   { label: '회사소개', href: '/about' },
-  { label: '나무구매', href: '/shop' }, // smartStore 주소를 넣으면 스마트스토어로 바로 연결
+  { label: '수목구매', href: '/shop' }, // smartStore 주소를 넣으면 스마트스토어로 바로 연결
   { label: '식재사례', href: '/cases' },
   { label: '블로그', href: '/blog' },
   { label: '동영상', href: '/videos' },

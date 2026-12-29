@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Blossom } from '../components/icons'
 
 /** 404 */
 export default function NotFound() {
@@ -16,7 +15,6 @@ export default function NotFound() {
           paddingBlock: 40,
         }}
       >
-        <Blossom size={56} />
         <h1 style={{ fontSize: '2rem' }}>페이지를 찾을 수 없습니다</h1>
         <p style={{ color: 'var(--ink-mute)' }}>
           주소가 바뀌었거나 존재하지 않는 페이지입니다.

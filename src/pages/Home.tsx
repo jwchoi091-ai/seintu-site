@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import HeroSlider from '../components/HeroSlider'
 import VideoCard from '../components/VideoCard'
-import { ArrowRight, Blossom } from '../components/icons'
+import { ArrowRight } from '../components/icons'
 import { brand, cases, consultSteps, img, posts, services, videos } from '../data/site'
 import { postHref, serviceHref } from '../data/links'
 
@@ -10,7 +10,7 @@ const tiles = ['묘목 생산·유통', '수목 식재', '정기 관리', '수�
 
 const panels = [
   { title: '회사소개', desc: '농장 이야기와 하는 일', href: '/about', image: 'about-farm' },
-  { title: '나무구매', desc: '농장에서 키운 꽃나무', href: '/shop', image: 'shop' },
+  { title: '수목구매', desc: '농장에서 키운 꽃나무', href: '/shop', image: 'shop' },
   { title: '식재 상담', desc: '알맞은 나무와 견적 안내', href: '/contact', image: 'panel-contact' },
 ]
 
@@ -36,8 +36,6 @@ export default function Home() {
             <br />
             오래 돌보는 농장입니다.
           </p>
-          <Blossom size={104} petal="var(--rn-pink)" center="var(--rn-pink-deep)" />
-          <Blossom size={58} petal="var(--rn-pink-soft)" center="var(--rn-pink-deep)" />
         </div>
         <p className="intro-text">
           충남 계룡에서 수사해당을 중심으로 꽃나무를 직접 키웁니다. 어떤 나무가 좋을지, 어디에 심으면

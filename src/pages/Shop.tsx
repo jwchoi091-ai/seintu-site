@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
-import { guideSeedlingIllos } from '../components/illustrations'
+import { plantingDrawings } from '../components/plantingDrawings'
 import { treeCompare } from '../data/detail'
 import { postHref } from '../data/links'
 import { faqs, img, plantingGuideSeedling, storeUrl } from '../data/site'
@@ -8,13 +8,13 @@ import { faqs, img, plantingGuideSeedling, storeUrl } from '../data/site'
 const buyFaqs = faqs.filter((f) => /배송|결제|교환/.test(f.q))
 
 /**
- * 나무구매. 스마트스토어 주소(site.ts의 smartStore)를 넣기 전까지 보이는 안내 화면.
+ * 수목구매. 스마트스토어 주소(site.ts의 smartStore)를 넣기 전까지 보이는 안내 화면.
  * 주소를 넣으면 상단 메뉴는 스토어로 바로 가고, 이 화면의 버튼도 살아난다.
  */
 export default function Shop() {
   return (
     <>
-      <PageBanner title="나무구매" lead="묘목은 스마트스토어에서, 큰 나무는 상담으로 만나 보세요." image="shop" />
+      <PageBanner title="수목구매" lead="묘목은 스마트스토어에서, 큰 나무는 상담으로 만나 보세요." image="shop" />
       <section className="rn-sec">
         <div className="shop">
           <article>
@@ -78,7 +78,7 @@ export default function Shop() {
         </div>
         <ol className="guide">
           {plantingGuideSeedling.map((g, i) => {
-            const Illo = guideSeedlingIllos[i]
+            const Illo = plantingDrawings[i]
             return (
               <li key={g.step}>
                 <Illo />

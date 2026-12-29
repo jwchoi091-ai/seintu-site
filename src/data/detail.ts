@@ -1,4 +1,4 @@
-/** 세부 화면의 글: 하는 일 7가지 상세 · 나무구매 안내 · 블로그 본문 */
+/** 세부 화면의 글: 하는 일 7가지 상세 · 수목구매 안내 · 블로그 본문 */
 
 export interface ServiceDetail {
   /** 주소에 쓰는 이름 (/services/여기) */
@@ -105,7 +105,7 @@ export const serviceDetails: ServiceDetail[] = [
   },
 ]
 
-/** 나무구매: 묘목과 큰 나무 비교 */
+/** 수목구매: 묘목과 큰 나무 비교 */
 export const treeCompare: { label: string; sapling: string; mature: string }[] = [
   { label: '이런 분께', sapling: '직접 심고 키우는 즐거움을 원하는 분', mature: '심자마자 나무다운 모습을 보고 싶은 분' },
   { label: '받는 방법', sapling: '택배', mature: '화물차 운반 후 식재' },
